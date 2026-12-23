@@ -31,7 +31,7 @@ CQ.settings = (() => {
       const t = CQ.cloud.savedTime();
       const st = { saved: 'Saved online' + (t ? ' at ' + t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''), saving: 'Saving online…',
         error: 'The last online save failed. Your progress is safe in this browser; CyberQuest tries again at your next save.' }[CQ.cloud.status()] || '';
-      box.innerHTML = '<p class="small">Signed in as <b>' + esc(u.email) + '</b>.<br><span class="muted">' + esc(st) + '</span></p>' +
+      box.innerHTML = '<p class="small">Signed in as <b>' + esc(u.email || 'your account') + '</b>.<br><span class="muted">' + esc(st) + '</span></p>' +
         '<div class="row"><button type="button" class="btn" id="btn-sync">Save online now</button><button type="button" class="btn" id="btn-signout">Sign out</button></div>';
       box.querySelector('#btn-sync').addEventListener('click', () => CQ.cloud.push());
       box.querySelector('#btn-signout').addEventListener('click', e => { e.target.disabled = true; e.target.textContent = 'Signing out…'; CQ.cloud.signOut(); });

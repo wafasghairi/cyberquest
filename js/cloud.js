@@ -179,6 +179,7 @@ CQ.cloud = (() => {
           busy(false);
           msg('');
           user = data.session ? { id: data.session.user.id, email: data.session.user.email } : null;
+          if (user && /access_token|code=/.test(location.hash + location.search)) history.replaceState(null, '', location.pathname);
           if (recovering && user) {
             history.replaceState(null, '', location.pathname + location.search);
             $('auth-reset-email').textContent = user.email;
@@ -188,12 +189,41 @@ CQ.cloud = (() => {
           } else {
             setMode('in');
             show('form');
+            await socialButtons();
+            const err = /error_description=([^&]+)/.exec(location.hash + '&' + location.search);
+            if (err) {
+              msg('Sign-in was not completed: ' + decodeURIComponent(err[1].replace(/\+/g, ' ')));
+              history.replaceState(null, '', location.pathname);
+            }
           }
         } catch (e) {
           busy(false);
           msg(plain(e));
           show('down');
         }
+      }
+
+      /* Show "Continue with Google / GitHub" only for providers switched on in Supabase (and only on the website:
+         the sign-in page has to send the player back to a web address, not to a file on a computer). */
+      async function socialButtons() {
+        const box = $('auth-social');
+        if (!web()) { box.hidden = true; return; }
+        try {
+          const r = await fetch(cfg.url.trim() + '/auth/v1/settings', { headers: { apikey: cfg.key.trim() } });
+          const ext = (await r.json()).external || {};
+          let any = false;
+          box.querySelectorAll('[data-provider]').forEach(b => {
+            b.hidden = ext[b.dataset.provider] !== true;
+            if (!b.hidden) any = true;
+            b.onclick = async () => {
+              busy(true);
+              msg('Opening ' + b.textContent.replace('Continue with ', '') + '…', true);
+              const { error } = await sb.auth.signInWithOAuth({ provider: b.dataset.provider, options: { redirectTo: here() } });
+              if (error) { busy(false); msg(plain(error)); }
+            };
+          });
+          box.hidden = !any;
+        } catch (e) { box.hidden = true; }
       }
 
       $('auth-tab-in').onclick = () => setMode('in');

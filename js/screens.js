@@ -108,7 +108,7 @@ CQ.screens = (() => {
     const pick = CQ.art.AVATARS.map(id => '<button type="button" class="avatar-pick" data-avatar="' + id + '" aria-pressed="' + (s.settings.avatar === id) + '">' +
       '<span class="avatar big">' + CQ.art.avatar(id) + '</span><span>' + esc(CQ.art.avatarName(id)) + '</span></button>').join('');
     const account = u
-      ? '<p>Signed in as <b>' + esc(u.email) + '</b>. Your progress is saved online and in this browser.</p>' +
+      ? '<p>Signed in as <b>' + esc(u.email || 'your account') + '</b>. Your progress is saved online and in this browser.</p>' +
         '<div class="row"><button type="button" class="btn" id="pf-signout">Sign out</button></div>'
       : CQ.cloud.configured()
         ? '<p class="muted">Playing offline. Progress is saved in this browser until you sign in again (reload the page).</p>'
