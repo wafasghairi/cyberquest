@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberQuest</title>
+  <meta name="description" content="Learn cybersecurity by playing. Every target in the game is a fictional simulation.">
+  <meta name="theme-color" content="#080B0A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/windows.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/terminal.css">
+  <link rel="stylesheet" href="css/games.css">
+  <link rel="stylesheet" href="css/fx.css">
+  <link rel="stylesheet" href="css/decoder.css">
+  <link rel="stylesheet" href="css/hashlab.css">
+  <link rel="stylesheet" href="css/phishing.css">
+  <link rel="stylesheet" href="css/logs.css">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/dash.css">
+</head>
+<body>
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <!-- Opening sequence -->
+  <div id="boot" class="boot" role="dialog" aria-modal="true" aria-label="CyberQuest start-up">
+    <div class="boot-inner">
+      <div class="boot-lines" aria-live="polite"></div>
+      <h1 class="granted glitch" data-text="ACCESS GRANTED" hidden>ACCESS GRANTED</h1>
+      <form class="boot-name" id="boot-name" hidden>
+        <label for="codename-input">ENTER YOUR CODENAME</label>
+        <p class="boot-help">2 to 16 letters, numbers, - or _. Other players never see it.</p>
+        <div class="boot-row">
+          <span class="prompt" aria-hidden="true">&gt;</span>
+          <input id="codename-input" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" required>
+          <button class="btn primary" type="submit">Confirm</button>
+        </div>
+        <p class="boot-error" role="alert"></p>
+      </form>
+      <section class="auth" id="auth" hidden aria-labelledby="auth-title">
+        <h2 id="auth-title">AGENT LOGIN</h2>
+        <div class="auth-tabs" role="tablist">
+          <button type="button" role="tab" id="auth-tab-in" aria-selected="true">Sign in</button>
+          <button type="button" role="tab" id="auth-tab-up" aria-selected="false">Create account</button>
+        </div>
+        <form id="auth-form" novalidate>
+          <label class="field" for="auth-email">Email</label>
+          <input id="auth-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+          <label class="field" for="auth-pass">Password <span class="muted small" id="auth-pass-help"></span></label>
+          <input id="auth-pass" type="password" autocomplete="current-password" minlength="8" required>
+          <button type="submit" class="btn primary auth-go" id="auth-submit">Sign in</button>
+          <button type="button" class="linkish" id="auth-forgot">Forgot your password?</button>
+        </form>
+        <form id="auth-newpass" hidden novalidate>
+          <p>Choose a new password for <b id="auth-reset-email"></b>.</p>
+          <label class="field" for="auth-pass2">New password <span class="muted small">(at least 8 characters)</span></label>
+          <input id="auth-pass2" type="password" autocomplete="new-password" minlength="8" required>
+          <button type="submit" class="btn primary auth-go">Save new password</button>
+        </form>
+        <div class="auth-down" id="auth-down" hidden>
+          <button type="button" class="btn primary" id="auth-retry">Try again</button>
+          <button type="button" class="btn" id="auth-offline">Play offline this time</button>
+        </div>
+        <p class="auth-msg" id="auth-msg" role="alert"></p>
+        <p class="auth-note">Accounts are run by Supabase, a free account service. Your password goes only to Supabase, which stores it scrambled (hashed). Your save holds your codename, XP and progress, nothing else.</p>
+      </section>
+      <p class="boot-greet" hidden></p>
+      <p class="boot-skip">Press any key or tap to skip</p>
+    </div>
+    <noscript><p class="boot-greet">CyberQuest needs JavaScript turned on.</p></noscript>
+  </div>
+
+  <div class="shell">
+    <header class="topbar">
+      <button class="brand" id="btn-home" type="button" aria-label="CyberQuest: back to the home dashboard">
+        <span class="brand-ico" data-icon="shield"></span><span class="brand-txt">CYBER<b>QUEST</b></span>
+      </button>
+      <div class="who-wrap">
+        <button class="who" id="btn-profile" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="who-menu">
+          <span class="avatar" id="tb-avatar"></span>
+          <span class="who-text">
+            <span class="who-row">Agent: <b id="tb-codename">-</b></span>
+            <span class="who-row">Rank: <b id="tb-rank">Recruit</b><span class="chev" data-icon="chevron"></span></span>
+          </span>
+        </button>
+        <div class="who-menu" id="who-menu" role="menu" hidden>
+          <button type="button" role="menuitem" data-nav="profile" data-icon="user">Profile</button>
+          <button type="button" role="menuitem" data-nav="achievements" data-icon="trophy">Achievements</button>
+          <button type="button" role="menuitem" id="menu-settings" data-icon="gear">Settings</button>
+          <button type="button" role="menuitem" id="menu-signout" data-icon="out" hidden>Sign out</button>
+        </div>
+      </div>
+      <div class="tb-rank">
+        <div class="tb-rank-row" id="tb-xp"></div>
+        <div class="xpbar" id="tb-xpbar" role="progressbar" aria-label="Progress to next rank" aria-valuemin="0" aria-valuemax="100"><span id="tb-xpfill"></span></div>
+      </div>
+      <span class="sync" id="sync" role="status" hidden><span data-icon="cloud"></span><span id="sync-text"></span></span>
+      <span class="clock"><span data-icon="clock"></span><time id="clock"></time></span>
+      <div class="tb-actions">
+        <button type="button" class="btn tb-btn" id="btn-guide" data-icon="flask"><span>Real Lab</span></button>
+        <button type="button" class="btn tb-btn" id="btn-glossary" data-icon="book"><span>Glossary</span></button>
+        <button type="button" class="btn tb-btn" id="btn-settings" data-icon="gear"><span>Settings</span></button>
+      </div>
+    </header>
+
+    <div class="main">
+      <nav class="side" id="side" aria-label="Main menu">
+        <button type="button" class="side-btn" data-nav="home" data-icon="home"><span>Home</span></button>
+        <button type="button" class="side-btn" data-nav="missions" data-icon="target"><span>Missions</span></button>
+        <button type="button" class="side-btn" data-nav="labs" data-icon="terminal"><span>Labs</span></button>
+        <button type="button" class="side-btn" data-nav="skills" data-icon="bars"><span>Skills</span></button>
+        <button type="button" class="side-btn" data-nav="achievements" data-icon="trophy"><span>Achievements</span></button>
+        <button type="button" class="side-btn" data-nav="profile" data-icon="user"><span>Profile</span></button>
+        <div class="side-foot" aria-hidden="true">
+          <p class="side-motto">Learn.<br>Practice.<br>Become a<br>Cyber Expert.</p>
+          <div class="side-art" id="side-art"></div>
+        </div>
+      </nav>
+
+      <div class="desk" id="desk">
+        <section class="win" data-win="map" id="win-map" aria-labelledby="map-title">
+          <div class="win-bar">
+            <span class="win-title" id="map-title"><span class="win-ico" data-icon="terminal"></span>LEARNING WORLDS</span>
+            <span class="win-side" id="map-count"></span>
+          </div>
+          <div class="win-body map-body" id="map"></div>
+        </section>
+
+        <section class="win" data-win="ops" id="win-ops" aria-labelledby="ops-title">
+          <div class="win-bar">
+            <span class="win-title" id="ops-title">OPS</span>
+            <span class="win-ctrls">
+              <button type="button" class="win-ctrl" data-go="hub" id="ops-home" aria-label="Back to the home dashboard">&times;</button>
+            </span>
+          </div>
+          <div class="win-body"><div id="app" tabindex="-1"></div></div>
+        </section>
+
+        <section class="win" data-win="term" id="win-term" aria-labelledby="term-title-bar">
+          <div class="win-bar">
+            <span class="win-title" id="term-title-bar"><span class="win-ico" data-icon="terminal"></span>TERMINAL</span>
+            <span class="win-ctrls">
+              <button type="button" class="win-ctrl" data-min aria-label="Minimize this panel" aria-expanded="true"></button>
+              <button type="button" class="win-ctrl" data-max aria-label="Maximize this panel"></button>
+            </span>
+          </div>
+          <div class="win-body term" id="term">
+            <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
+            <form class="term-in" id="term-form" autocomplete="off">
+              <label for="term-input" class="term-prompt" id="term-prompt">agent@halcyon-soc:~$</label>
+              <input id="term-input" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+            </form>
+          </div>
+        </section>
+
+        <section class="win" data-win="feed" id="win-feed" aria-labelledby="feed-title">
+          <div class="win-bar">
+            <span class="win-title" id="feed-title"><span class="win-ico" data-icon="bell"></span>ALERT FEED</span>
+            <span class="win-ctrls">
+              <button type="button" class="win-ctrl" data-min aria-label="Minimize this panel" aria-expanded="true"></button>
+              <button type="button" class="win-ctrl" data-max aria-label="Maximize this panel"></button>
+            </span>
+          </div>
+          <div class="win-body">
+            <p class="feed-note"><span class="sim-tag">SIMULATED</span> Fictional training events. No real systems.</p>
+            <ol class="feed" id="feed" aria-live="polite"></ol>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <nav class="dock" id="dock" aria-label="Panels">
+      <button type="button" data-open="map">Worlds</button>
+      <button type="button" data-open="ops">Ops</button>
+      <button type="button" data-open="term">Terminal</button>
+      <button type="button" data-open="feed">Alerts</button>
+    </nav>
+  </div>
+
+  <dialog id="term-dialog" aria-labelledby="term-title">
+    <h2 id="term-title" class="term-title"></h2>
+    <p id="term-def"></p>
+    <form method="dialog"><button class="btn primary" type="submit">Got it</button></form>
+  </dialog>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <h2 id="settings-title">Settings</h2>
+    <label class="toggle"><input type="checkbox" id="set-sound"> Sound effects <span class="muted small">(off until you turn them on)</span></label>
+    <label class="toggle"><input type="checkbox" id="set-motion"> Animations</label>
+    <label class="toggle"><input type="checkbox" id="set-rain"> Matrix rain background</label>
+    <label class="field">Accent colour
+      <select id="set-theme">
+        <option value="green">Green</option>
+        <option value="cyan">Cyan</option>
+        <option value="violet">Violet</option>
+      </select>
+    </label>
+    <form class="field" id="codename-form">
+      <label for="set-codename">Codename</label>
+      <div class="row tight">
+        <input id="set-codename" maxlength="16" autocomplete="off" spellcheck="false">
+        <button type="submit" class="btn">Save</button>
+      </div>
+    </form>
+    <h3>Account</h3>
+    <div id="account-box"></div>
+    <h3>Your save</h3>
+    <p class="muted small" id="save-note">Export your progress to keep a copy of it as a file.</p>
+    <div class="row">
+      <button type="button" class="btn" id="btn-export">Export save</button>
+      <button type="button" class="btn" id="btn-import">Import save</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </div>
+    <p class="small" id="settings-msg" role="status"></p>
+    <div class="row spread">
+      <button type="button" class="btn danger" id="btn-reset">Reset progress</button>
+      <form method="dialog"><button class="btn primary" type="submit">Close</button></form>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- Engine core first, then data, then the rest of the engine -->
+  <script src="js/loader.js"></script>
+  <script src="js/cloud-config.js"></script>
+  <script src="data/worlds.js"></script>
+  <script src="data/ranks.js"></script>
+  <script src="data/badges.js"></script>
+  <script src="data/glossary-terms.js"></script>
+  <script src="data/alerts.js"></script>
+  <script src="data/guides.js"></script>
+  <script src="data/halcyon.js"></script>
+  <script src="js/sha256.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/glossary.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/desk.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/hub.js"></script>
+  <script src="js/screens.js"></script>
+  <script src="js/guide.js"></script>
+  <script src="js/mission.js"></script>
+  <script src="js/feed.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/rain.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/games/sort.js"></script>
+  <script src="js/games/choice.js"></script>
+  <script src="js/games/decoder.js"></script>
+  <script src="js/games/hashlab.js"></script>
+  <script src="js/games/phishing.js"></script>
+  <script src="js/games/logs.js"></script>
+  <script src="js/lab/machines.js"></script>
+  <script src="js/lab/syntax.js"></script>
+  <script src="js/lab/shell.js"></script>
+  <script src="js/lab/files.js"></script>
+  <script src="js/lab/nettools.js"></script>
+  <script src="js/lab/web.js"></script>
+  <script src="js/lab/text.js"></script>
+  <script src="js/lab/system.js"></script>
+  <script src="js/lab/linux.js"></script>
+  <script src="js/lab/accounts.js"></script>
+  <script src="js/lab/certs.js"></script>
+  <script src="js/lab/admin.js"></script>
+  <script src="js/games/lab.js"></script>
+  <script src="js/code/harness.js"></script>
+  <script src="js/code/runner.js"></script>
+  <script src="js/games/code.js"></script>
+  <script src="js/games/siem.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/* World 8, Mission 1: Choose Your Path */
+CQ.addMission({
+  id: 'w8-m1', world: 8, code: 'M1', level: 'Career', title: 'Choose Your Path', xp: 260, minutes: 30,
+  briefing: { from: 'Ops Lead Sam', lines: [
+    'You have seen networks, Linux, code, crypto, the web and the SOC. Cybersecurity is not one job, it is a family of jobs.',
+    'Nobody is good at everything. The best people know a little about all parts and a lot about one.',
+    'Let us look at the main paths, what people in them do all day, and which of your missions trained it.',
+    'There is no wrong choice. You can change later: many experts did.'
+  ] },
+  steps: [
+    { type: 'sort', title: 'Who does what?', prompt: 'Match the daily work to the job.', bins: [{ id: 'soc', label: 'SOC analyst' }, { id: 'pen', label: 'Penetration tester' }, { id: 'app', label: 'Application security' }, { id: 'cloud', label: 'Cloud security' }, { id: 'dfir', label: 'Forensics and incident response' }, { id: 'grc', label: 'Governance, risk, compliance' }], items: [
+      { text: 'Watches alerts, sorts real from false, escalates', bin: 'soc', why: 'World 7. A common first job in security.' }, { text: 'Attacks systems with written permission and writes a report', bin: 'pen', why: 'Worlds 2 and 3, the bosses especially. Needs strong Linux, networks and web.' }, { text: 'Reviews code and helps developers build safely', bin: 'app', why: 'Worlds 4 and 6. Good for people who like programming.' }, { text: 'Secures accounts, storage and networks at AWS, Azure or Google', bin: 'cloud', why: 'Built on networks, Linux, access control and code: Worlds 2 to 5.' }, { text: 'Rebuilds what happened after a breach, from traces', bin: 'dfir', why: 'World 7, The Timeline and the boss.' }, { text: 'Turns laws and risks into rules and checks that the company follows', bin: 'grc', why: 'Think Like Both in World 5. Less technical, very needed.' }
+    ], hints: ['Who attacks with permission? Who builds? Who watches? Who rebuilds?', 'Rules and risks are governance.'] },
+    { type: 'choice', title: 'What really matters', intro: 'Common questions of beginners.', questions: [
+      { q: 'What helps most to get a first job?', options: [{ text: 'Proof that you can do it: projects, reports and write-ups you can show.', correct: true, why: 'Correct. A short write-up of a lab you solved shows more than a list of courses. Mission 3 helps you build this.' }, { text: 'Knowing the names of as many tools as possible.', why: 'Names are easy. Understanding what happens underneath is what people look for.' }, { text: 'Paying for the most expensive course.', why: 'Many of the best resources are free, as you have seen in this game.' }] },
+      { q: 'Certificates in security: what is true?', options: [{ text: 'You need many before you may apply anywhere.', why: 'No. Many employers value skills and projects at least as much.' }, { text: 'They can help, especially for HR filters. Check what jobs in your country ask for, and what is affordable for you.', correct: true, why: 'Correct. Look at real job ads where you live. Some entry level certificates are cheap or have free study material. Always check current prices on the official sites.' }, { text: 'They are useless.', why: 'Not true. Some employers require them.' }] },
+      { q: 'You find a security hole in a website you use. What do you do?', options: [{ text: 'Test it further to see how far it goes.', why: 'Without permission this can be illegal, even with good intentions.' }, { text: 'Stop, write down what you saw, and report it through their security contact or bug bounty program.', correct: true, why: 'Correct. Many companies have a security.txt or a bug bounty program with clear rules. Stay inside those rules.' }, { text: 'Post it online so everybody knows.', why: 'That puts the users in danger.' }] }
+    ], hints: ['What can an employer check quickly?', 'Look at real job ads where you live.'] }
+  ],
+  real: { guide: 'safe', text: 'Open three job ads for junior security roles in your country. Write down the skills that appear in all three. Compare with your missions: which ones do you already have, which ones do you need next?' },
+  debrief: { defended: ['You know the map of the field and where your missions fit in.'], learned: ['Security is a family of jobs: SOC, pentest, AppSec, cloud, DFIR, GRC.', 'Proof beats promises: show projects and reports.', 'Check job ads and certificate prices yourself, where you live.', 'Report holes through official channels, never test further without permission.'] }
+});

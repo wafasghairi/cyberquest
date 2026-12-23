@@ -1,0 +1,92 @@
+/* CyberQuest: world detail panel, side-menu screens, avatars, login panel */
+
+/* ---------- World detail (right panel) ---------- */
+.wd { position: relative; padding-left: 1.2rem; }
+.wd::before { content: ""; position: absolute; left: 0; top: 0.2rem; width: 5px; height: 70px; border-radius: 3px; background: var(--green); box-shadow: 0 0 14px var(--green); }
+.wd-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.wd-kicker { font-family: var(--mono); font-weight: 700; color: var(--green); letter-spacing: 0.08em; font-size: 0.95rem; }
+.wd-count { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+.wd-title { font-size: 1.65rem; letter-spacing: 0.06em; margin: 0.35rem 0 0.7rem; color: #F2F7F3; }
+.wd-tag { color: #C9D6CE; font-size: 1.02rem; }
+.wd-rule { border: 0; height: 2px; width: 46px; margin: 1.1rem 0; background: var(--green); box-shadow: 0 0 8px var(--green); }
+.wd-intro { font-size: 1.02rem; color: #DCE6E0; }
+.wd .mission-list { margin-top: 0.4rem; }
+
+/* New terms box, green like the rest of the dashboard */
+.newterms {
+  border-left: 4px solid var(--green);
+  background: rgba(var(--green-rgb), 0.05);
+  border-radius: 0 10px 10px 0;
+  padding: 0.8rem 1rem;
+}
+.newterms .label { display: flex; align-items: center; gap: 0.5rem; color: var(--green); font-weight: 700; font-size: 0.8rem; margin-bottom: 0.5rem; }
+.nt-ico .ico { width: 1.2em; height: 1.2em; }
+.newterms dt { font-size: 0.98rem; }
+.newterms dd { margin-bottom: 0.7rem; }
+
+/* ---------- Side-menu screens ---------- */
+.group { margin: 1.4rem 0; }
+.group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.4rem; margin-bottom: 0.6rem; }
+.group-head h2 { margin: 0; font-size: 1rem; color: var(--green); }
+.chip { display: inline-block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em; padding: 0.05em 0.5em; border: 1px solid var(--green-dim); border-radius: 999px; color: var(--green); }
+
+.skill-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0.8rem; }
+.skill { display: flex; gap: 0.9rem; align-items: center; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(23, 32, 28, 0.6); }
+.skill.is-locked { opacity: 0.55; }
+.skill-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; background: rgba(var(--green-rgb), 0.1); color: var(--green); flex-shrink: 0; }
+.skill-ico .ico { width: 26px; height: 26px; }
+.skill-body { display: grid; gap: 0.35rem; flex: 1; min-width: 0; }
+.skill-name { font-weight: 600; }
+.meter { display: block; height: 8px; border-radius: 5px; background: #1A2420; overflow: hidden; }
+.meter span { display: block; height: 100%; background: linear-gradient(90deg, var(--green-dim), var(--green)); box-shadow: 0 0 8px rgba(var(--green-rgb), 0.7); }
+
+.ladder { list-style: none; padding: 0; margin: 0.6rem 0 1.4rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ladder li { display: grid; padding: 0.5rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; min-width: 120px; }
+.ladder li.past { border-color: var(--green-dim); }
+.ladder li.past .ladder-name { color: var(--green); }
+.ladder li.now { border-color: var(--green); background: rgba(var(--green-rgb), 0.12); box-shadow: 0 0 16px rgba(var(--green-rgb), 0.25); }
+.ladder li.now .ladder-name { color: var(--green); font-weight: 700; }
+.ladder-name { font-family: var(--mono); font-size: 0.88rem; }
+
+.profile-top { display: flex; gap: 1.3rem; align-items: center; margin-bottom: 1rem; }
+.profile-top h1 { margin-bottom: 0.2rem; }
+.avatar-grid { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1rem; }
+.avatar-pick {
+  display: grid; justify-items: center; gap: 0.4rem; padding: 0.7rem 0.8rem; min-width: 110px;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-size: 0.88rem;
+}
+.avatar-pick:hover { border-color: var(--green-dim); }
+.avatar-pick[aria-pressed="true"] { border-color: var(--green); color: var(--green); box-shadow: 0 0 16px rgba(var(--green-rgb), 0.3); }
+
+/* ---------- Login panel (inside the start-up screen) ---------- */
+.auth {
+  width: min(420px, 100%); margin: 1.2rem 0;
+  padding: 1.3rem 1.4rem; border: 1px solid var(--green-dim); border-radius: 12px;
+  background: rgba(12, 18, 15, 0.95); box-shadow: 0 0 40px rgba(var(--green-rgb), 0.15);
+  font-family: var(--sans);
+}
+.auth h2 { color: var(--green); letter-spacing: 0.12em; }
+.auth-tabs { display: flex; gap: 0.3rem; margin-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
+.auth-tabs[hidden] { display: none; }
+.auth-tabs button { flex: 1; min-height: 42px; background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; color: var(--muted); font-weight: 600; }
+.auth-tabs button[aria-selected="true"] { color: var(--green); border-bottom-color: var(--green); }
+.auth input {
+  display: block; width: 100%; min-height: 44px; margin: 0.2rem 0 0.7rem; padding: 0.45rem 0.7rem;
+  background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; font-family: var(--mono); font-size: 16px;
+}
+.auth input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(var(--green-rgb), 0.15); }
+.auth .field { margin: 0; font-size: 0.9rem; }
+.auth-go { width: 100%; margin-top: 0.3rem; }
+.linkish { display: block; margin: 0.7rem auto 0; background: none; border: 0; color: var(--green); text-decoration: underline; cursor: pointer; min-height: 36px; }
+.linkish[hidden] { display: none; }
+.auth-down { display: grid; gap: 0.5rem; }
+.auth-down[hidden] { display: none; }
+.auth-msg { min-height: 1.4em; margin: 0.8rem 0 0; font-size: 0.9rem; color: var(--red); }
+.auth-msg.good { color: var(--green); }
+.auth-note { font-size: 0.78rem; color: var(--muted); margin: 0.6rem 0 0; }
+.auth button:disabled { opacity: 0.55; cursor: wait; }
+
+@media (max-width: 820px) {
+  .wd-title { font-size: 1.3rem; }
+  .profile-top { flex-direction: column; align-items: flex-start; }
+}

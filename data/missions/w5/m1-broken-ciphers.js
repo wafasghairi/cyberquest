@@ -1,0 +1,36 @@
+/* World 5, Mission 1: Broken Ciphers (medium code) */
+(() => {
+  const R = String.raw, xor = (t, k) => Array.from(t).map((c, i) => (c.charCodeAt(0) ^ k.charCodeAt(i % k.length)).toString(16).padStart(2, '0')).join('');
+  const caesar = (t, n) => t.replace(/[a-z]/g, c => String.fromCharCode((c.charCodeAt(0) - 97 + n) % 26 + 97)).replace(/[A-Z]/g, c => String.fromCharCode((c.charCodeAt(0) - 65 + n) % 26 + 65));
+  const C1 = caesar('Meet me at the warehouse at nine. Bring the badge and do not tell the night shift.', 11), C2 = xor('the new password of the door system is north-pier and it will change again on the first of may', 'K'), PLAIN = '{"user": "guest", "role": "viewer", "flag": "CQ{never_roll_your_own}"}', C3 = xor(PLAIN, 'f7Q!z');
+  CQ.addMission({
+    id: 'w5-m1', world: 5, code: 'M1', level: 'Medium code', title: 'Broken Ciphers', xp: 340, minutes: 60,
+    briefing: { from: 'Ops Lead Sam', lines: [
+      'We found notes on the laptop of the attacker. They are encrypted, but with home made methods.',
+      'Breaking weak encryption is the best way to understand strong encryption.',
+      'You will break three classics with Python: no guessing by hand, let the machine try.',
+      'After this you will never again believe the sentence "we invented our own encryption". The notes are a [[simulation]].'
+    ] },
+    steps: [{ type: 'code', lang: 'python', title: 'Three locks, three mistakes', intro: 'Each task adds one idea. The files are listed below the output.', files: { 'note1.txt': C1 + '\n', 'note2.hex': C2 + '\n', 'cookie.hex': C3 + '\n' }, tasks: [
+      { title: 'Shifted letters', text: 'note1.txt was encrypted by shifting each letter by a secret number (the Caesar cipher). Write `shift(text, n)` that moves each letter n places forward, and use it to print the readable text of note1.txt.', learn: '`ord("a")` gives the number of a letter and `chr(97)` the letter back. `(x + n) % 26` starts again at a after z. There are only 26 possible keys: print all of them and read.',
+        start: 'def shift(text, n):\n    result = ""\n    for c in text:\n        result += c\n    return result\n\ntext = open("note1.txt").read().strip()\nfor n in range(26):\n    print(n, shift(text, n)[:50])\n', tests: R`f = need("shift")
+check(f("abc xyz", 3) == "def abc", f"shift('abc xyz', 3) should be 'def abc', got {f('abc xyz', 3)!r}.")
+check(f("Zed, 9!", 1) == "Afe, 9!", "Capital letters stay capital, and signs and digits do not change: shift('Zed, 9!', 1) is 'Afe, 9!'.")
+check("Meet me at the warehouse at nine" in out, "The readable text of note1.txt was not printed completely.")`,
+        solution: 'def shift(text, n):\n    result = ""\n    for c in text:\n        if c.isupper():\n            result += chr((ord(c) - 65 + n) % 26 + 65)\n        elif c.islower():\n            result += chr((ord(c) - 97 + n) % 26 + 97)\n        else:\n            result += c\n    return result\n\ntext = open("note1.txt").read().strip()\nfor n in range(26):\n    print(n, shift(text, n))\n', why: '26 keys are nothing. Modern keys have 2 to the power of 128 possibilities or more: a number with 39 digits. The size of the [[keyspace]] is the first question about every cipher.', hints: ['Treat small and capital letters separately, copy everything else.', '`chr((ord(c) - 97 + n) % 26 + 97)` for small letters, 65 instead of 97 for capitals.'] },
+      { title: 'One secret byte', text: 'note2.hex was encrypted with [[xor|XOR]] and a key of ONE byte. Try all 256 keys and let the program choose the readable one: print only the decrypted text.', learn: '`data = bytes.fromhex(text)` turns hex into bytes. `bytes(b ^ key for b in data)` applies XOR; doing it twice gives the original back. How does a program recognise English? Count spaces and frequent letters like e, t, a, o, i, n and take the key with the best score.',
+        start: 'data = bytes.fromhex(open("note2.hex").read())\n\ndef score(text):\n    return 0\n\nbest = b""\n# try all keys from 0 to 255\nprint(best.decode())\n', tests: R`check(out.strip() == "the new password of the door system is north-pier and it will change again on the first of may", f"Print only the decrypted text. You printed: {out.strip()[:100]!r}")
+t = "the attack on the other server was started at ten in the evening and it is still running there now"
+check(rerun({"note2.hex": bytes(c ^ 0x9e for c in t.encode()).hex()}).strip() == t, "With another text and another key your program does not find the answer.")`,
+        solution: 'data = bytes.fromhex(open("note2.hex").read())\n\ndef score(text):\n    return sum(text.count(c) for c in b" etaoin")\n\nbest = b""\nfor key in range(256):\n    text = bytes(b ^ key for b in data)\n    if score(text) > score(best):\n        best = text\nprint(best.decode())\n', why: 'You built an automatic codebreaker. The weakness: the pattern of the language shines through the encryption. Strong encryption looks like pure noise.', hints: ['score: sum up text.count(c) for the letters in b" etaoin". Keep the text with the highest score.', '`for key in range(256):` then `text = bytes(b ^ key for b in data)`, then compare the scores.'] },
+      { title: 'Known words', text: 'A cookie of the attacker\'s web shop was encrypted with XOR and a repeating key of 5 bytes. You know that the text starts with `{"user": "`. Recover the key and print the whole cookie.', learn: 'XOR has a beautiful property: encrypted XOR plain = key. If you know the beginning of the text, you get the beginning of the key. `data[i] ^ key[i % len(key)]` repeats the key.', award: 'CQ{never_roll_your_own}',
+        start: 'data = bytes.fromhex(open("cookie.hex").read())\nknown = b\'{"user": "\'\n\nkey = b""\nprint(key)\n', tests: R`check("CQ{never_roll_your_own}" in out and '"role": "viewer"' in out, "The cookie is not readable yet. Take the first 5 bytes of data XOR known: that is the key.")
+p = b'{"user": "admin", "role": "root", "x": 12345}'
+k = b"\x01zP9\x7f"
+check('"role": "root"' in rerun({"cookie.hex": bytes(c ^ k[i % 5] for i, c in enumerate(p)).hex()}), "With another key your program does not work. Calculate the key, do not type it in.")`,
+        solution: 'data = bytes.fromhex(open("cookie.hex").read())\nknown = b\'{"user": "\'\n\nkey = bytes(d ^ k for d, k in zip(data, known))[:5]\ntext = bytes(b ^ key[i % 5] for i, b in enumerate(data))\nprint(text.decode())\n', why: 'This is a [[known-plaintext]] attack. It gets worse: with the key you could now write "role": "admin" and encrypt your own cookie. Home made encryption protects against nobody. Use tested methods and libraries.', hints: ['zip(data, known) gives pairs. XOR each pair and keep the first 5 bytes.', '`key = bytes(d ^ k for d, k in zip(data, known))[:5]`'] }
+    ] }],
+    real: { guide: 'wsl', text: 'The free course Cryptopals (cryptopals.com) begins with exactly these exercises and goes much deeper. picoCTF has many tasks in the category "Cryptography".' },
+    debrief: { defended: ['Three notes of the attacker are readable, and the door password "north-pier" can be changed today.'], learned: ['Small keyspace = try everything.', 'XOR with a short, repeated key leaks the language and the key.', 'Knowing a part of the text can be enough to get the key.', 'Never invent your own encryption: use AES-GCM or ChaCha20-Poly1305 from a good library.'] }
+  });
+})();

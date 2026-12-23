@@ -1,0 +1,26 @@
+/* CyberQuest: hashlab mini-game (hasher, leaked hash, wordlist) */
+.hasher { margin: 0.6rem 0; }
+.hasher .decode-in { width: 100%; margin-top: 0.25rem; }
+.hash-row { display: grid; gap: 0.2rem; margin: 0.5rem 0 0; }
+.hash-out {
+  display: block; padding: 0.5rem 0.7rem;
+  background: #050807; border: 1px solid var(--line); border-radius: 6px;
+  font-family: var(--mono); font-size: 0.82rem; color: var(--green);
+  word-break: break-all; letter-spacing: 0.02em;
+}
+.hash-out.target { color: var(--amber); border-color: rgba(245, 196, 81, 0.45); }
+
+.targets { list-style: none; padding: 0; margin: 0.4rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; }
+.targets li { font-family: var(--mono); font-size: 0.9rem; color: var(--muted); }
+.targets li.done { color: var(--green); }
+.targets code, .leak code { color: var(--text); }
+.hash-log { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 0.5rem; }
+.hash-log li { display: grid; gap: 0.2rem; }
+.hash-log li > code:first-child { font-family: var(--mono); font-size: 0.85rem; }
+
+.leak { border: 1px solid rgba(245, 196, 81, 0.35); border-radius: var(--radius); padding: 0.6rem 0.8rem; margin-bottom: 0.8rem; background: rgba(245, 196, 81, 0.04); }
+.leak code { font-family: var(--mono); }
+.wordlist { margin: 0.3rem 0 0.4rem; }
+.wordlist .chip.tried { border-color: var(--green-dim); color: var(--muted); }
+.match-status { margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--muted); }
+.match-status.is-match { color: var(--green); text-shadow: 0 0 8px rgba(var(--green-rgb), 0.6); }

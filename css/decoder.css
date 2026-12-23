@@ -1,0 +1,48 @@
+/* CyberQuest: decoder mini-game (bit switches, code blocks, lookup tables) */
+.bits { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 0.6rem 0; max-width: 520px; }
+.bit {
+  display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+  min-height: 64px; padding: 0.4rem 0;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  font-family: var(--mono); cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.2s, background 0.15s;
+}
+.bit:hover:not(:disabled) { border-color: var(--green-dim); }
+.bit-val { font-size: 1.3rem; font-weight: 700; color: var(--muted); }
+.bit-place { font-size: 0.7rem; color: var(--muted); }
+.bit[aria-pressed="true"] { border-color: var(--green); background: rgba(var(--green-rgb), 0.12); box-shadow: 0 0 14px rgba(var(--green-rgb), 0.4); }
+.bit[aria-pressed="true"] .bit-val { color: var(--green); text-shadow: 0 0 8px rgba(var(--green-rgb), 0.8); }
+.bit:disabled { cursor: default; }
+.bit-total { font-size: 0.95rem; }
+.bit-total b { color: var(--green); }
+
+.code-block {
+  margin: 0.6rem 0; padding: 0.8rem 1rem;
+  background: #050807; border: 1px solid var(--line); border-left: 3px solid var(--green);
+  border-radius: 6px; font-family: var(--mono); font-size: 1rem; color: var(--green);
+  white-space: pre-wrap; word-break: break-word;
+}
+.dtable { border-collapse: collapse; margin: 0.4rem 0 0.8rem; font-size: 0.9rem; }
+.dtable caption { text-align: left; margin-bottom: 0.3rem; }
+.dtable td { padding: 0.25rem 0.8rem; border: 1px solid var(--line); }
+.dtable td:first-child { color: var(--green); }
+.decode-in {
+  flex: 1; min-width: 0; min-height: 44px; padding: 0.4rem 0.7rem;
+  background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+  font-family: var(--mono); font-size: 16px; letter-spacing: 0.08em;
+}
+.decode-in:focus { outline: none; border-color: var(--green); box-shadow: 0 0 12px rgba(var(--green-rgb), 0.3); }
+
+.workbench { border: 1px dashed var(--line); border-radius: var(--radius); padding: 0.6rem 0.8rem; margin: 0.6rem 0 0.9rem; }
+.tool-btns { flex-wrap: wrap; }
+.tool-btn[aria-pressed="true"] { border-color: var(--green); color: var(--green); box-shadow: 0 0 12px rgba(var(--green-rgb), 0.35); }
+.tool-out { margin-bottom: 0; }
+.tool-out.is-empty { color: var(--muted); border-left-color: var(--line); }
+.tool-out.is-error { color: var(--red); border-left-color: var(--red); }
+
+@media (max-width: 420px) {
+  .bits { gap: 4px; }
+  .bit { min-height: 58px; }
+  .bit-val { font-size: 1.1rem; }
+  .bit-place { font-size: 0.62rem; }
+}

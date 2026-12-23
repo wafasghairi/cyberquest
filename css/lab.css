@@ -1,0 +1,81 @@
+/* CyberQuest: lab screen (objectives next to a terminal) */
+.lab { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 1rem; align-items: start; margin-top: 0.6rem; }
+.lab-goal h3 { color: var(--green); margin-top: 0.2rem; }
+.lab-learn { border-left: 3px solid var(--green-dim); background: rgba(var(--green-rgb), 0.05); padding: 0.5rem 0.8rem; margin: 0 0 0.8rem; border-radius: 0 var(--radius) var(--radius) 0; }
+.lab-learn p { margin: 0.2rem 0 0; font-size: 0.92rem; }
+.lab-list { list-style: none; margin: 1rem 0 0; padding: 0.7rem 0 0; border-top: 1px dashed var(--line); display: grid; gap: 0.25rem; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.lab-list .done { color: var(--green); }
+.lab-list .now { color: var(--text); font-weight: 700; }
+
+.lab-term { border: 1px solid var(--line); border-radius: var(--radius); background: #050807; overflow: hidden; position: sticky; top: 0; min-width: 0; }
+.lab-term:focus-within { border-color: var(--green-dim); box-shadow: 0 0 18px rgba(var(--green-rgb), 0.12); }
+.lab-term .log-bar { display: flex; justify-content: space-between; align-items: center; }
+.lab-out { height: clamp(220px, 46vh, 520px); overflow: auto; padding: 0.7rem 0.9rem; cursor: text; }
+.lab-out pre { margin: 0 0 0.35rem; font-family: var(--mono); font-size: 0.82rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+.lab-out .lab-cmdline { color: var(--green); margin-top: 0.5rem; }
+.lab-out .lab-err { color: var(--red); }
+.lab-out .lab-dim { color: var(--muted); }
+.lab-in { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; padding: 0.4rem 0.9rem; border-top: 1px dashed var(--line); }
+.lab-prompt { color: var(--green); font-family: var(--mono); font-size: 0.82rem; overflow-wrap: anywhere; }
+.lab-in input { flex: 1 1 180px; min-width: 0; min-height: 40px; background: transparent; border: 0; color: var(--text); font-family: var(--mono); font-size: 16px; caret-color: var(--green); }
+.lab-in input:focus { outline: none; }
+.lab-in input.secret { color: transparent; }
+.lab-in input.secret::selection { color: transparent; background: transparent; }
+.lab-keys { display: none; gap: 4px; padding: 0.4rem; border-top: 1px solid var(--line); background: var(--panel-2); }
+.lab-keys button { flex: 1 1 auto; min-height: 40px; min-width: 36px; padding: 0 0.4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font-family: var(--mono); font-size: 0.85rem; cursor: pointer; }
+.lab-keys button:hover { border-color: var(--green); }
+
+@media (max-width: 1000px) { .lab { grid-template-columns: minmax(0, 1fr); } .lab-term { position: static; } }
+@media (max-width: 820px) { .lab-keys { display: flex; } .lab-out { height: 42vh; } .lab-out pre { font-size: 0.76rem; } .lab-list { display: none; } }
+@media (pointer: coarse) { .lab-keys { display: flex; } }
+
+/* Sort game on phones: the boxes stay within reach while an item is selected */
+.pick-bar { display: none; }
+@media (max-width: 820px) {
+  .sort.has-pick .pick-bar {
+    display: grid; gap: 0.4rem; position: fixed; left: 8px; right: 8px; bottom: calc(62px + env(safe-area-inset-bottom)); z-index: 29;
+    padding: 0.6rem; background: var(--panel); border: 1px solid var(--green); border-radius: var(--radius); box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.7);
+  }
+  .pick-bar .bin-head { background: var(--bg); }
+}
+
+.lab-reset { margin-left: auto; margin-right: 0.6rem; min-height: 30px; padding: 0 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font-family: var(--mono); font-size: 0.75rem; cursor: pointer; }
+.lab-reset:hover { border-color: var(--amber); }
+
+/* Real Lab guides */
+.guide-bar { max-width: 420px; }
+.guide-count { color: var(--green); margin: 0.3rem 0 1rem; }
+.guide-steps { list-style: none; margin: 0; padding: 0; max-width: 820px; }
+.guide-step h2 { margin: 0; }
+.guide-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; align-items: baseline; margin-bottom: 0.6rem; }
+.guide-cmd { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.6rem; padding: 0.4rem 0.4rem 0.4rem 0.9rem; background: #050807; border: 1px solid var(--line); border-left: 3px solid var(--green); border-radius: 6px; }
+.guide-cmd code { flex: 1; min-width: 0; font-family: var(--mono); font-size: 0.88rem; color: var(--green); overflow-wrap: anywhere; }
+.guide-expect { border-left: 3px solid var(--green-dim); padding-left: 0.8rem; }
+.guide-step details, details.panel { margin-bottom: 0.6rem; }
+.guide-step summary, details.panel summary { cursor: pointer; color: var(--amber); min-height: 32px; }
+.guide-step details p { margin: 0.4rem 0 0; }
+
+/* Editor (nano) */
+.lab-edit { padding: 0.7rem 0.9rem; }
+.lab-edit textarea { width: 100%; height: clamp(220px, 44vh, 480px); padding: 0.6rem; background: var(--bg); color: var(--text); border: 1px solid var(--green-dim); border-radius: 6px; font-family: var(--mono); font-size: 0.85rem; line-height: 1.5; resize: vertical; }
+.lab-out[hidden], .lab-in[hidden], .lab-keys[hidden], .lab-edit[hidden] { display: none; }
+@media (pointer: coarse) { .lab-edit textarea { font-size: 16px; } }
+
+/* Code game (Python and SQL) */
+.code-edit { display: block; width: 100%; height: clamp(200px, 36vh, 420px); padding: 0.8rem 0.9rem; background: #050807; color: var(--text); border: 0; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 0.88rem; line-height: 1.55; tab-size: 4; resize: vertical; white-space: pre; overflow: auto; }
+.code-edit:focus { outline: none; box-shadow: inset 3px 0 0 var(--green); }
+.code-bar { margin: 0; padding: 0.5rem 0.8rem; border-bottom: 1px dashed var(--line); }
+.code-out { height: auto; min-height: 70px; max-height: 260px; }
+.code-table { overflow-x: auto; }
+.code-table table { border-collapse: collapse; font-family: var(--mono); font-size: 0.8rem; }
+.code-table th, .code-table td { padding: 0.2rem 0.7rem; border: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.code-table th { color: var(--green); }
+.code-files details { border-top: 1px solid var(--line); padding: 0.4rem 0.9rem; }
+.code-files summary { cursor: pointer; font-family: var(--mono); font-size: 0.8rem; color: var(--amber); min-height: 28px; }
+.code-files pre { margin: 0.3rem 0; max-height: 220px; overflow: auto; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); white-space: pre; }
+@media (pointer: coarse) { .code-edit { font-size: 16px; } }
+
+/* SIEM search */
+.siem-in { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.9rem; border-bottom: 1px dashed var(--line); background: #050807; }
+.siem-in input { flex: 1; min-width: 0; min-height: 38px; background: transparent; border: 0; color: var(--text); font-family: var(--mono); font-size: 16px; caret-color: var(--green); }
+.siem-in input:focus { outline: none; }
