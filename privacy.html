@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberQuest: privacy and terms</title>
+  <meta name="theme-color" content="#080B0A">
+  <link rel="stylesheet" href="css/base.css">
+  <style>
+    body { overflow: auto; height: auto; }
+    main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.2rem 4rem; line-height: 1.6; }
+    h1 { font-family: var(--mono); color: var(--green); letter-spacing: 0.08em; font-size: 1.5rem; }
+    h2 { font-family: var(--mono); color: var(--green); font-size: 1.05rem; margin-top: 2rem; border-bottom: 1px solid var(--line); padding-bottom: 0.3rem; }
+    a { color: var(--green); }
+    li { margin: 0.3rem 0; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>CYBERQUEST: PRIVACY AND TERMS</h1>
+  <p class="muted">Last updated: 23 December 2026</p>
+  <p>CyberQuest is a free, open-source browser game that teaches cybersecurity. Every target in the game is a fictional simulation. This page explains, in plain words, what data the game keeps and the rules for using it.</p>
+
+  <h2 id="privacy">Privacy</h2>
+  <p><b>Without an account</b>, your progress stays only in your own browser (its local storage). Nothing is sent anywhere.</p>
+  <p><b>With an account</b>, the game uses <a href="https://supabase.com">Supabase</a>, an account service, to store:</p>
+  <ul>
+    <li>your email address;</li>
+    <li>your password, if you sign up with email. Supabase stores it scrambled (hashed), so nobody can read it;</li>
+    <li>your game save: the codename you choose, your avatar, XP, progress and settings.</li>
+  </ul>
+  <p><b>Sign in with Google or GitHub:</b> the game asks only for your email address and basic profile (name and picture). It does not read your emails, files, repositories or contacts. The game shows only your email, and only to you.</p>
+  <p>Other players never see your email or your save. There is no leaderboard, no ads, and no tracking or analytics.</p>
+  <p>The page loads fonts from Google Fonts and the Supabase code library from the jsDelivr network. Like any website, those services see your IP address when they send the files.</p>
+  <p><b>Delete your data:</b> to delete your account and your online save, open an issue on the <a href="https://github.com/wafasghairi/cyberquest/issues">GitHub project page</a> saying which email to remove (do not post your password). To clear the copy in your browser, use Settings → Reset progress in the game.</p>
+
+  <h2 id="terms">Terms of use</h2>
+  <ul>
+    <li>CyberQuest is free and provided as it is, with no guarantee. Saves may be lost; you can export yours in Settings.</li>
+    <li>Use what you learn ethically. Only test systems you own or have written permission to test. The game's free practice suggestions (TryHackMe, OverTheWire, picoCTF, PortSwigger Academy) have their own rules; check them and check they are still free.</li>
+    <li>Do not attack the game, its account service, or other players' accounts.</li>
+    <li>Accounts that break these rules may be removed.</li>
+  </ul>
+
+  <p style="margin-top:2.5rem"><a href="./">← Back to CyberQuest</a></p>
+</main>
+</body>
+</html>
