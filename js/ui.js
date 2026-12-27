@@ -46,10 +46,10 @@ CQ.ui = (() => {
   function glossaryScreen() {
     const seen = CQ.state.get().seenTerms;
     const keys = Object.keys(CQ.data.terms).filter(k => seen.includes(k))
-      .sort((a, b) => CQ.data.terms[a].term.localeCompare(CQ.data.terms[b].term));
+      .sort((a, b) => CQ.missionI18n.term(a).term.localeCompare(CQ.missionI18n.term(b).term));
     const t = CQ.i18n.t;
     const list = keys.length
-      ? '<dl class="glossary-list" dir="ltr" lang="en">' + keys.map(k => '<dt>' + esc(CQ.data.terms[k].term) + '</dt><dd>' + esc(CQ.data.terms[k].def) + '</dd>').join('') + '</dl>'
+      ? '<dl class="glossary-list">' + keys.map(k => '<dt dir="auto">' + esc(CQ.missionI18n.term(k).term) + '</dt><dd dir="auto">' + esc(CQ.missionI18n.term(k).def) + '</dd>').join('') + '</dl>'
       : '<p class="muted">' + esc(t('s.glossaryEmpty')) + '</p>';
     CQ.desk.maximize('ops', true);
     show('<h1>' + esc(t('s.glossary')) + '</h1><p class="muted">' + esc(t('s.glossaryIntro', { n: keys.length, total: Object.keys(CQ.data.terms).length })) + '</p>' + list +

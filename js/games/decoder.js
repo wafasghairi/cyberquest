@@ -23,7 +23,7 @@ CQ.games.decoder = {
       const p = step.puzzles[pi];
       let tries = 0;
       let over = false;
-      root.innerHTML = '<p class="label">Puzzle ' + (pi + 1) + ' of ' + total + '</p>' +
+      root.innerHTML = '<p class="label">' + esc(CQ.missionI18n.ui('game.puzzle', { i: pi + 1, n: total })) + '</p>' +
         '<p class="question">' + g.render(p.q) + '</p>' + g.newTermsBox(p.q) +
         '<div class="puzzle"></div><ul class="feedback" aria-live="polite"></ul><div class="row" id="q-next"></div>';
       const box = root.querySelector('.puzzle');
@@ -37,11 +37,11 @@ CQ.games.decoder = {
         over = true;
         if (clean) firstTry += 1;
         api.sound(revealed ? 'hint' : 'ok');
-        say('ok', (revealed ? '<strong>Answer shown.</strong> ' : '') + g.render(p.why) + g.newTermsBox(p.why));
+        say('ok', (revealed ? '<strong>' + esc(CQ.missionI18n.ui('game.shown')) + '</strong> ' : '') + g.render(p.why) + g.newTermsBox(p.why));
         lock();
         const slot = root.querySelector('#q-next');
         if (pi + 1 < total) {
-          slot.innerHTML = '<button type="button" class="btn primary">Next puzzle</button>';
+          slot.innerHTML = '<button type="button" class="btn primary">' + esc(CQ.missionI18n.ui('game.nextPuzzle')) + '</button>';
           const b = slot.querySelector('button');
           b.addEventListener('click', () => { pi += 1; draw(); });
           b.focus({ preventScroll: true });
@@ -58,7 +58,7 @@ CQ.games.decoder = {
         say('bad', esc(msg));
         const slot = root.querySelector('#q-next');
         if (tries >= 2 && !slot.querySelector('.reveal')) {
-          slot.innerHTML = '<button type="button" class="btn ghost reveal">Show answer (no points for this puzzle)</button>';
+          slot.innerHTML = '<button type="button" class="btn ghost reveal">' + esc(CQ.missionI18n.ui('game.showPuzzle')) + '</button>';
           slot.querySelector('.reveal').addEventListener('click', () => { reveal(); slot.innerHTML = ''; solved(false, true); });
         }
       }
@@ -73,11 +73,11 @@ CQ.games.decoder = {
     function bits(p, box, ok, wrong) {
       const on = PLACES.map(() => false);
       const value = () => PLACES.reduce((sum, v, i) => sum + (on[i] ? v : 0), 0);
-      box.innerHTML = '<div class="bits" role="group" aria-label="Eight switches, one byte">' +
-        PLACES.map((v, i) => '<button type="button" class="bit" data-i="' + i + '" aria-pressed="false" aria-label="Switch worth ' + v + '">' +
+      box.innerHTML = '<div class="bits" role="group" aria-label="' + esc(CQ.missionI18n.ui('game.switches')) + '">' +
+        PLACES.map((v, i) => '<button type="button" class="bit" data-i="' + i + '" aria-pressed="false" aria-label="' + esc(CQ.missionI18n.ui('game.switchWorth', { n: v })) + '">' +
           '<span class="bit-val">0</span><span class="bit-place">' + v + '</span></button>').join('') + '</div>' +
-        '<p class="bit-total mono">binary <b class="bit-bin">00000000</b> = <b class="bit-num">0</b> <span class="muted">· target ' + p.target + '</span></p>' +
-        '<div class="row"><button type="button" class="btn primary" id="bits-check">Check</button></div>';
+        '<p class="bit-total mono">' + esc(CQ.missionI18n.ui('game.binary')) + ' <b class="bit-bin">00000000</b> = <b class="bit-num">0</b> <span class="muted">· ' + esc(CQ.missionI18n.ui('game.target')) + ' ' + p.target + '</span></p>' +
+        '<div class="row"><button type="button" class="btn primary" id="bits-check">' + esc(CQ.missionI18n.ui('game.check')) + '</button></div>';
 
       function refresh() {
         box.querySelectorAll('.bit').forEach((b, i) => {
@@ -97,8 +97,8 @@ CQ.games.decoder = {
       box.querySelector('#bits-check').addEventListener('click', () => {
         const v = value();
         if (v === p.target) { ok(); return; }
-        const gap = v < p.target ? 'You need ' + (p.target - v) + ' more.' : 'That is ' + (v - p.target) + ' too much.';
-        wrong('You made ' + v + ', the target is ' + p.target + '. ' + gap + ' Start with the biggest switch that still fits.', () => {
+        const gap = v < p.target ? CQ.missionI18n.ui('game.needMore', { n: p.target - v }) : CQ.missionI18n.ui('game.tooMuch', { n: v - p.target });
+        wrong(CQ.missionI18n.ui('game.youMade', { v, t: p.target, gap }), () => {
           PLACES.forEach((v2, i) => { on[i] = (p.target & v2) !== 0; });
           refresh();
         });
@@ -109,24 +109,24 @@ CQ.games.decoder = {
     function answerForm(p, box, ok, wrong) {
       const norm = s => String(s).toUpperCase().replace(/\s+/g, '');
       const answers = [p.answer].concat(p.accept || []).map(norm);
-      box.insertAdjacentHTML('beforeend', '<form class="decode-form"><label class="label" for="decode-in">Your answer</label>' +
+      box.insertAdjacentHTML('beforeend', '<form class="decode-form"><label class="label" for="decode-in">' + esc(CQ.missionI18n.ui('game.yourAnswer')) + '</label>' +
         '<div class="row tight"><input id="decode-in" class="decode-in" autocomplete="off" autocapitalize="off" spellcheck="false">' +
-        '<button type="submit" class="btn primary">Check</button></div></form>');
+        '<button type="submit" class="btn primary">' + esc(CQ.missionI18n.ui('game.check')) + '</button></div></form>');
       const input = box.querySelector('#decode-in');
       box.querySelector('form').addEventListener('submit', e => {
         e.preventDefault();
         const v = norm(input.value);
         if (!v) { input.focus(); return; }
         if (answers.includes(v)) { ok(); return; }
-        wrong('"' + input.value.trim() + '" is not it. ' + (p.wrongHint || 'Check each group carefully.'), () => { input.value = p.answer; });
+        wrong(CQ.missionI18n.ui('game.notIt', { x: input.value.trim(), hint: p.wrongHint || CQ.missionI18n.ui('game.checkGroups') }), () => { input.value = p.answer; });
       });
     }
 
     /* Read a code (with an optional lookup table) and type the answer. */
     function typed(p, box, ok, wrong) {
-      const table = p.table ? '<table class="dtable"><caption class="label">Lookup table</caption><tbody>' +
+      const table = p.table ? '<table class="dtable"><caption class="label">' + esc(CQ.missionI18n.ui('game.lookup')) + '</caption><tbody>' +
         p.table.map(r => '<tr><td class="mono">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>').join('') + '</tbody></table>' : '';
-      box.innerHTML = '<pre class="code-block" aria-label="Code to decode">' + esc(p.code) + '</pre>' + table;
+      box.innerHTML = '<pre class="code-block" aria-label="' + esc(CQ.missionI18n.ui('game.codeToDecode')) + '">' + esc(p.code) + '</pre>' + table;
       answerForm(p, box, ok, wrong);
     }
 
@@ -135,36 +135,36 @@ CQ.games.decoder = {
     const DECODE = {
       binary: s => {
         const groups = s.trim().split(/\s+/);
-        if (!groups.every(x => /^[01]{8}$/.test(x))) return { error: 'Not binary: binary uses only 0 and 1, in groups of 8.' };
+        if (!groups.every(x => /^[01]{8}$/.test(x))) return { error: CQ.missionI18n.ui('game.notBinary') };
         return { text: printable(groups.map(x => parseInt(x, 2))) };
       },
       hex: s => {
         const t = s.replace(/\s+/g, '');
-        if (!/^[0-9a-fA-F]+$/.test(t) || t.length % 2) return { error: 'Not hex: hex uses only 0-9 and A-F, two digits per byte.' };
+        if (!/^[0-9a-fA-F]+$/.test(t) || t.length % 2) return { error: CQ.missionI18n.ui('game.notHex') };
         return { text: printable(t.match(/../g).map(x => parseInt(x, 16))) };
       },
       base64: s => {
         const t = s.replace(/\s+/g, '');
-        if (!/^[A-Za-z0-9+/]+={0,2}$/.test(t) || t.length % 4) return { error: 'Not Base64: Base64 uses A-Z, a-z, 0-9, + and /, in blocks of 4 characters (= fills the end).' };
+        if (!/^[A-Za-z0-9+/]+={0,2}$/.test(t) || t.length % 4) return { error: CQ.missionI18n.ui('game.notBase64') };
         try { return { text: printable(Array.from(atob(t), ch => ch.charCodeAt(0))) }; }
-        catch (e) { return { error: 'Not valid Base64.' }; }
+        catch (e) { return { error: CQ.missionI18n.ui('game.badBase64') }; }
       }
     };
-    const LABEL = { binary: 'Binary', hex: 'Hex', base64: 'Base64' };
+    const LABEL = { binary: CQ.missionI18n.ui('game.binName'), hex: CQ.missionI18n.ui('game.hexName'), base64: 'Base64' };
 
     function tool(p, box, ok, wrong) {
-      box.innerHTML = '<pre class="code-block" aria-label="Code to decode">' + esc(p.code) + '</pre>' +
-        '<div class="workbench"><span class="label">Decoding workbench (simulated): try each decoding</span>' +
-        '<div class="row tight tool-btns" role="group" aria-label="Choose a decoding">' +
+      box.innerHTML = '<pre class="code-block" aria-label="' + esc(CQ.missionI18n.ui('game.codeToDecode')) + '">' + esc(p.code) + '</pre>' +
+        '<div class="workbench"><span class="label">' + esc(CQ.missionI18n.ui('game.workbench')) + '</span>' +
+        '<div class="row tight tool-btns" role="group" aria-label="' + esc(CQ.missionI18n.ui('game.chooseDecoding')) + '">' +
         Object.keys(DECODE).map(m => '<button type="button" class="btn tool-btn" data-m="' + m + '" aria-pressed="false">' + LABEL[m] + '</button>').join('') +
-        '</div><pre class="code-block tool-out is-empty" aria-live="polite">Output appears here.</pre></div>';
+        '</div><pre class="code-block tool-out is-empty" aria-live="polite" dir="auto">' + esc(CQ.missionI18n.ui('game.output')) + '</pre></div>';
       const out = box.querySelector('.tool-out');
       box.querySelectorAll('.tool-btn').forEach(b => b.addEventListener('click', () => {
         box.querySelectorAll('.tool-btn').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
         const r = DECODE[b.dataset.m](p.code);
         out.classList.remove('is-empty');
         out.classList.toggle('is-error', !!r.error);
-        out.textContent = LABEL[b.dataset.m] + ' → ' + (r.error || r.text);
+        out.textContent = LABEL[b.dataset.m] + (r.error ? ': ' + r.error : ' → ' + r.text);
         api.sound(r.error ? 'bad' : 'key');
       }));
       answerForm(p, box, ok, wrong);

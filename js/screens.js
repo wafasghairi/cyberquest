@@ -63,7 +63,7 @@ CQ.screens = (() => {
       const cls = rec ? 'is-done' : open ? 'is-open' : 'is-locked';
       rows.push('<li><button type="button" class="mission-btn ' + cls + '" data-mission="' + esc(m.id) + '"' + (open ? '' : ' disabled') + '>' +
         '<span class="mission-num" aria-hidden="true">W' + w.n + '</span>' +
-        '<span class="mission-body"><span class="mission-name" dir="auto">' + esc(m.title) + '</span><span class="mission-meta">' +
+        '<span class="mission-body"><span class="mission-name" dir="auto">' + esc(CQ.missionI18n.title(m)) + '</span><span class="mission-meta">' +
         found.map(k => '<span class="tag-chip">' + esc(k) + '</span>').join(' ') + '</span></span>' +
         '<span class="mission-state' + (rec ? ' done' : '') + '">' + esc(rec ? t('m.best', { n: rec.best }) : open ? t('m.ready') : t('m.locked')) + '</span></button></li>');
     }));

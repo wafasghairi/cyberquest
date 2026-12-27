@@ -13,18 +13,18 @@ CQ.games.sort = {
     let checks = 0;
     let firstRight = 0;
 
-    const zones = [{ id: '', label: 'Not sorted yet' }].concat(step.bins);
+    const zones = [{ id: '', label: CQ.missionI18n.ui('game.notSorted') }].concat(step.bins);
     root.innerHTML = '<div class="sort">' +
       '<div class="sort-pool">' + head(zones[0]) + '<div class="chips" data-zone=""></div></div>' +
       '<div class="bins">' + step.bins.map(b => '<section class="bin">' + head(b) + '<div class="chips" data-zone="' + esc(b.id) + '"></div></section>').join('') + '</div>' +
       '<p class="small" id="sort-status" aria-live="polite"></p>' +
-      '<div class="row"><button type="button" class="btn primary" id="sort-check" disabled>Check</button></div>' +
+      '<div class="row"><button type="button" class="btn primary" id="sort-check" disabled>' + esc(CQ.missionI18n.ui('game.check')) + '</button></div>' +
       '<ul class="feedback" id="sort-fb"></ul>' +
       '<div class="pick-bar">' + step.bins.map(head).join('') + '</div></div>';
 
     function head(z) {
-      return '<button type="button" class="bin-head" data-bin="' + esc(z.id) + '" aria-label="Put the selected item in: ' + esc(z.label) + '">' +
-        esc(z.label) + ' <span class="place">' + (z.id ? 'place here' : 'put back') + '</span></button>';
+      return '<button type="button" class="bin-head" data-bin="' + esc(z.id) + '" aria-label="' + esc(CQ.missionI18n.ui('game.putIn', { x: z.label })) + '">' +
+        esc(z.label) + ' <span class="place">' + esc(CQ.missionI18n.ui(z.id ? 'game.placeHere' : 'game.putBack')) + '</span></button>';
     }
 
     const box = root.querySelector('.sort');
@@ -39,8 +39,8 @@ CQ.games.sort = {
         zone.innerHTML = here.length ? here.map(it => {
           const i = items.indexOf(it);
           return '<button type="button" class="chip' + (it.locked ? ' locked' : '') + (it.wrong ? ' wrong' : '') + '" data-i="' + i + '"' +
-            (it.locked ? ' disabled' : ' aria-pressed="' + (pick === i) + '"') + '>' + (it.locked ? '✓ ' : '') + esc(it.text) + '</button>';
-        }).join('') : '<span class="empty-note">' + (z.id ? 'empty' : 'All placed. Press Check.') + '</span>';
+            (it.locked ? ' disabled' : ' aria-pressed="' + (pick === i) + '"') + '>' + (it.locked ? '✓ ' : '') + '<bdi>' + esc(it.text) + '</bdi>' + '</button>';
+        }).join('') : '<span class="empty-note">' + esc(CQ.missionI18n.ui(z.id ? 'game.empty' : 'game.allPlaced')) + '</span>';
       });
       checkBtn.disabled = items.some(it => it.at === null);
     }
@@ -51,7 +51,7 @@ CQ.games.sort = {
       if (chip && !chip.disabled) {
         const i = Number(chip.dataset.i);
         pick = pick === i ? null : i;
-        status.textContent = pick === null ? '' : 'Selected "' + items[i].text + '". Now tap a box.';
+        status.textContent = pick === null ? '' : CQ.missionI18n.ui('game.selected', { x: items[i].text });
         api.sound('click');
         draw();
       } else if (bin && pick !== null) {
@@ -62,7 +62,7 @@ CQ.games.sort = {
         api.sound('click');
         draw();
       } else if (bin) {
-        status.textContent = 'First tap an item, then tap the box where it belongs.';
+        status.textContent = CQ.missionI18n.ui('game.tapItemFirst');
       }
     });
 
@@ -87,11 +87,10 @@ CQ.games.sort = {
       if (wrong.length) {
         api.sound('bad');
         if (api.fail) api.fail();
-        status.textContent = wrong.length + ' not right yet (' + wrong.join(', ') + '). They went back to "Not sorted yet". ' +
-          'Tip: read the explanations of the ones you got right, or use a hint, then try again.';
+        status.textContent = CQ.missionI18n.ui('game.notYet', { n: wrong.length, x: wrong.join(', ') });
       } else {
         api.sound('ok');
-        status.textContent = 'All sorted. ' + (firstRight === items.length ? 'Perfect on the first try!' : firstRight + ' of ' + items.length + ' right on the first check.');
+        status.textContent = CQ.missionI18n.ui('game.allSorted') + ' ' + (firstRight === items.length ? CQ.missionI18n.ui('game.perfect') : CQ.missionI18n.ui('game.firstCheck', { n: firstRight, total: items.length }));
         checkBtn.hidden = true;
         api.done(firstRight / items.length);
       }

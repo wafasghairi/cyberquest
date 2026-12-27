@@ -54,7 +54,7 @@ CQ.addMission({
         }
       ],
       hints: [
-        'Write the values above each digit: 128 64 32 16 8 4 2 1. Add the ones under a 1.',
+        'Write the values above each digit: 128 64 32 16 8 4 2 1. Add the ones above a 1.',
         '00001010: the 1s sit under 8 and 2.'
       ]
     },

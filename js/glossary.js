@@ -28,8 +28,8 @@ CQ.glossary = (() => {
     if (!fresh.length) return '';
     fresh.forEach(k => seen.push(k));
     CQ.state.save();
-    return '<div class="newterms"><span class="label">' + esc(CQ.i18n.t(fresh.length > 1 ? 'hub.newTerms' : 'hub.newTerm')) + '</span><dl dir="ltr" lang="en">' +
-      fresh.map(k => '<dt>' + esc(CQ.data.terms[k].term) + '</dt><dd>' + esc(CQ.data.terms[k].def) + '</dd>').join('') +
+    return '<div class="newterms"><span class="label">' + esc(CQ.i18n.t(fresh.length > 1 ? 'hub.newTerms' : 'hub.newTerm')) + '</span><dl>' +
+      fresh.map(k => '<dt dir="auto">' + esc(CQ.missionI18n.term(k).term) + '</dt><dd dir="auto">' + esc(CQ.missionI18n.term(k).def) + '</dd>').join('') +
       '</dl></div>';
   }
 
@@ -40,9 +40,10 @@ CQ.glossary = (() => {
   }
 
   function open(key) {
-    const t = CQ.data.terms[key];
+    const t = CQ.missionI18n.term(key);
     if (!t) return;
     document.getElementById('term-title').textContent = t.term;
+    document.getElementById('term-title').dir = document.getElementById('term-def').dir = 'auto';
     document.getElementById('term-def').textContent = t.def;
     document.getElementById('term-dialog').showModal();
   }

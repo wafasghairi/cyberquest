@@ -28,7 +28,7 @@ CQ.hub = (() => {
     const meta = open ? chips(m) : '<span class="muted small">' + esc(t('m.unlockPrev')) + '</span>';
     return '<li><button type="button" class="mission-btn ' + cls + (m.boss ? ' is-boss' : '') + '" data-mission="' + esc(m.id) + '"' + (open ? '' : ' disabled') + '>' +
       '<span class="mission-num" aria-hidden="true">' + num + '</span>' +
-      '<span class="mission-body"><span class="mission-name" dir="auto">' + esc(m.title) + '</span><span class="mission-meta">' + meta + '</span></span>' +
+      '<span class="mission-body"><span class="mission-name" dir="auto">' + esc(CQ.missionI18n.title(m)) + '</span><span class="mission-meta">' + meta + '</span></span>' +
       '<span class="mission-state' + (rec ? ' done' : '') + '">' + esc(state) + '</span></button></li>';
   }
 
@@ -63,7 +63,7 @@ CQ.hub = (() => {
     const list = P().missionsOf(n);
     const pos = list.indexOf(m) + 1;
     return '<div class="next-card"><span class="label">' + esc(t('hub.nextUp')) + ' · ' + esc(m.boss ? t('m.bossMission') : t('m.mission', { n: pos, total: list.length })) + '</span>' +
-      '<h2 class="next-name" dir="auto">' + esc(m.title) + '</h2><div class="next-chips">' + chips(m) + '</div>' +
+      '<h2 class="next-name" dir="auto">' + esc(CQ.missionI18n.title(m)) + '</h2><div class="next-chips">' + chips(m) + '</div>' +
       '<button type="button" class="btn primary big" data-mission="' + esc(m.id) + '">' + CQ.art.icon('play') +
       '<span>' + esc(t(nx.resume ? 'hub.resume' : 'hub.start')) + '</span></button></div>';
   }
@@ -95,8 +95,8 @@ CQ.hub = (() => {
     const first = n === 1 && !Object.keys(st().missions).length;
     const intro = first ? t('hub.intro') : '';
     const keys = intro ? CQ.glossary.keysIn(intro) : [];
-    const terms = keys.length ? '<div class="newterms"><span class="label"><span class="nt-ico">' + CQ.art.icon('book') + '</span>' + esc(t('hub.newTerms')) + '</span><dl dir="ltr">' +
-      keys.map(k => '<dt>' + esc(CQ.data.terms[k].term) + '</dt><dd>' + esc(CQ.data.terms[k].def) + '</dd>').join('') + '</dl></div>' : '';
+    const terms = keys.length ? '<div class="newterms"><span class="label"><span class="nt-ico">' + CQ.art.icon('book') + '</span>' + esc(t('hub.newTerms')) + '</span><dl>' +
+      keys.map(k => '<dt dir="auto">' + esc(CQ.missionI18n.term(k).term) + '</dt><dd dir="auto">' + esc(CQ.missionI18n.term(k).def) + '</dd>').join('') + '</dl></div>' : '';
     const status = !open ? t('hub.locked') : st().bosses['w' + n] ? t('hub.secured') : t('hub.done', { done, total: list.length });
 
     const el = CQ.ui.show('<div class="wd">' +

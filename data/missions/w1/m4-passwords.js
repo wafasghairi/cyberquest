@@ -31,7 +31,7 @@ CQ.addMission({
         { text: 'Summer2024!', bin: 'weak', why: 'Season + year + "!" is a very common pattern. The "!" at the end does not fool guessing tools.' },
         { text: 'Fr3ight!', bin: 'weak', why: 'Only 8 characters, and swapping letters for look-alike numbers (e → 3) is a trick guessing tools already try.' },
         { text: 'violet-tractor-harbor-moon', bin: 'strong', why: 'Four random words: long, not a common phrase, and easy to remember. That is a good passphrase.' },
-        { text: 'kettle-glacier-orbit-tulip-38', bin: 'strong', why: 'Five random words and a number: very long and random.' },
+        { text: 'kettle-glacier-orbit-tulip-38', bin: 'strong', why: 'Four random words and a number: very long and random.' },
         { text: '20 random characters made by a password manager', bin: 'strong', why: 'A [[password-manager|password manager]] can create and remember long random passwords for you.' }
       ],
       hints: [

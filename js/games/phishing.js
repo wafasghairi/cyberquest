@@ -22,7 +22,7 @@ CQ.games.phishing = {
     const scores = [];
     let i = 0;
 
-    root.innerHTML = '<div class="inbox"><div class="mail-side"><p class="label">Inbox · halcyon-freight.example <span class="sim-tag">SIMULATED</span></p>' +
+    root.innerHTML = '<div class="inbox"><div class="mail-side"><p class="label">' + esc(CQ.missionI18n.ui('game.inbox')) + ' · <bdi>halcyon-freight.example</bdi> <span class="sim-tag">' + esc(CQ.missionI18n.ui('game.simulated')) + '</span></p>' +
       '<ol class="mail-list"></ol></div><div class="mail-view"></div></div>';
     const listEl = root.querySelector('.mail-list');
     const view = root.querySelector('.mail-view');
@@ -48,16 +48,16 @@ CQ.games.phishing = {
       const need = Math.min(m.need || m.clues.length, m.clues.length);
       drawList();
 
-      view.innerHTML = '<p class="label">Email ' + (i + 1) + ' of ' + mails.length + '</p>' +
-        '<article class="mail" aria-label="Email">' +
-        '<div class="mail-head"><p><span class="label">From</span> ' + part('sender', '<b>' + esc(m.from.name) + '</b> &lt;' + esc(m.from.addr) + '&gt;') + '</p>' +
-        '<p><span class="label">Subject</span> ' + part('subject', esc(m.subject)) + '</p></div>' +
+      view.innerHTML = '<p class="label">' + esc(CQ.missionI18n.ui('game.emailN', { i: i + 1, n: mails.length })) + '</p>' +
+        '<article class="mail" aria-label="' + esc(CQ.missionI18n.ui('game.email')) + '">' +
+        '<div class="mail-head"><p><span class="label">' + esc(CQ.missionI18n.ui('game.mailFrom')) + '</span> ' + part('sender', '<b>' + esc(m.from.name) + '</b> <bdi dir="ltr">&lt;' + esc(m.from.addr) + '&gt;</bdi>') + '</p>' +
+        '<p><span class="label">' + esc(CQ.missionI18n.ui('game.subject')) + '</span> ' + part('subject', esc(m.subject)) + '</p></div>' +
         '<div class="mail-body">' + m.body.map((t, k) => '<p>' + part('b' + k, esc(t)) + '</p>').join('') +
         (m.link ? '<p><button type="button" class="mail-link part" data-part="link">' + esc(m.link.text) + '</button></p>' : '') +
         (m.attachment ? '<p>' + part('attachment', '<span class="attach">📎 ' + esc(m.attachment) + '</span>') + '</p>' : '') +
-        '</div>' + (m.link ? '<p class="link-status mono" aria-live="polite">Hover, focus or tap the link to see where it really goes.</p>' : '') + '</article>' +
-        '<div class="row verdict"><button type="button" class="btn danger" data-v="phish">Report phishing</button>' +
-        '<button type="button" class="btn" data-v="safe">Mark safe</button></div>' +
+        '</div>' + (m.link ? '<p class="link-status mono" aria-live="polite">' + esc(CQ.missionI18n.ui('game.hover')) + '</p>' : '') + '</article>' +
+        '<div class="row verdict"><button type="button" class="btn danger" data-v="phish">' + esc(CQ.missionI18n.ui('game.report')) + '</button>' +
+        '<button type="button" class="btn" data-v="safe">' + esc(CQ.missionI18n.ui('game.markSafe')) + '</button></div>' +
         '<p class="clue-count mono" hidden></p><ul class="feedback" aria-live="polite"></ul><div class="row" id="mail-next"></div>';
 
       const fb = view.querySelector('.feedback');
@@ -68,13 +68,13 @@ CQ.games.phishing = {
 
       // Safe link inspection: show the real address instead of opening anything.
       if (linkBtn) {
-        const show = () => { status.textContent = 'Real address: ' + m.link.url; status.classList.add('shown'); };
+        const show = () => { status.textContent = CQ.missionI18n.ui('game.realAddr', { x: '\u2066' + m.link.url + '\u2069' }); status.classList.add('shown'); };
         linkBtn.addEventListener('mouseenter', show);
         linkBtn.addEventListener('focus', show);
         linkBtn.addEventListener('click', () => {
           if (phase === 'clues') return;
           show();
-          status.textContent += '  ·  Tip: never click to check a link. Hover over it (or long-press on a phone) and read the address first.';
+          status.textContent += '  ·  ' + CQ.missionI18n.ui('game.neverClick');
         });
       }
 
@@ -83,10 +83,10 @@ CQ.games.phishing = {
         if (b.dataset.v === m.verdict) {
           api.sound('ok');
           if (m.verdict === 'safe') {
-            say('ok', '<strong>Correct: safe.</strong> ' + g.render(m.why) + g.newTermsBox(m.why));
+            say('ok', '<strong>' + esc(CQ.missionI18n.ui('game.correctSafe')) + '</strong> ' + g.render(m.why) + g.newTermsBox(m.why));
             finish(verdictTries, 0, 'safe');
           } else {
-            say('ok', '<strong>Correct: phishing.</strong> Now tap ' + need + ' red flags in the email.');
+            say('ok', '<strong>' + esc(CQ.missionI18n.ui('game.correctPhish')) + '</strong> ' + esc(CQ.missionI18n.ui('game.tapFlags', { n: need })));
             startClues();
           }
         } else {
@@ -95,8 +95,8 @@ CQ.games.phishing = {
           api.sound('bad');
           if (api.fail) api.fail();
           say('bad', m.verdict === 'phish'
-            ? 'Look again before trusting it. Check the sender address letter by letter, the real link address, and any pressure or unusual request.'
-            : 'This one is actually fine. Check the sender domain and what it asks you to do before reporting.');
+            ? esc(CQ.missionI18n.ui('game.lookAgain'))
+            : esc(CQ.missionI18n.ui('game.isFine')));
         }
       }));
 
@@ -114,8 +114,8 @@ CQ.games.phishing = {
       }
 
       function updateCount() {
-        counter.textContent = 'Red flags found: ' + Math.min(found.length, need) + ' / ' + need +
-          (m.clues.length > need ? '  (' + m.clues.length + ' in this email)' : '');
+        counter.textContent = CQ.missionI18n.ui('game.found', { n: Math.min(found.length, need), total: need }) +
+          (m.clues.length > need ? '  ' + CQ.missionI18n.ui('game.inThis', { n: m.clues.length }) : '');
       }
 
       /* Explain the red flags the player did not tap, then close the email. */
@@ -124,7 +124,7 @@ CQ.games.phishing = {
           found.push(c);
           const el = view.querySelector('[data-part="' + c + '"]');
           if (el) el.classList.add('found');
-          say('ok', '<strong>' + prefix + '</strong> ' + g.render(m.clueWhy[c] || 'Red flag.') + g.newTermsBox(m.clueWhy[c] || ''));
+          say('ok', '<strong>' + prefix + '</strong> ' + g.render(m.clueWhy[c] || CQ.missionI18n.ui('game.redFlag')) + g.newTermsBox(m.clueWhy[c] || ''));
         });
         updateCount();
         say('ok', g.render(m.why) + g.newTermsBox(m.why));
@@ -139,20 +139,20 @@ CQ.games.phishing = {
           found.push(id);
           p.classList.add('found');
           api.sound('ok');
-          say('ok', g.render(m.clueWhy[id] || 'Red flag.') + g.newTermsBox(m.clueWhy[id] || ''));
+          say('ok', g.render(m.clueWhy[id] || CQ.missionI18n.ui('game.redFlag')) + g.newTermsBox(m.clueWhy[id] || ''));
           updateCount();
-          if (found.length >= need) revealRest('Also a red flag:', wrongTaps);
+          if (found.length >= need) revealRest(esc(CQ.missionI18n.ui('game.alsoFlag')), wrongTaps);
         } else {
           wrongTaps += 1;
           p.classList.add('nope');
           setTimeout(() => p.classList.remove('nope'), 500);
           api.sound('bad');
-          say('bad', 'That part looks normal here. Look for the sender address, pressure, unusual requests, the real link or a risky attachment.');
+          say('bad', esc(CQ.missionI18n.ui('game.looksNormal')));
           if (wrongTaps >= 3 && !view.querySelector('.reveal')) {
-            view.querySelector('#mail-next').innerHTML = '<button type="button" class="btn ghost reveal">Show the red flags</button>';
+            view.querySelector('#mail-next').innerHTML = '<button type="button" class="btn ghost reveal">' + esc(CQ.missionI18n.ui('game.showFlags')) + '</button>';
             view.querySelector('.reveal').addEventListener('click', () => {
               view.querySelector('#mail-next').innerHTML = '';
-              revealRest('Shown:', 99);
+              revealRest(esc(CQ.missionI18n.ui('game.shownFlag')), 99);
             });
           }
         }
@@ -168,7 +168,7 @@ CQ.games.phishing = {
         drawList();
         const slot = view.querySelector('#mail-next');
         if (i + 1 < mails.length) {
-          slot.innerHTML = '<button type="button" class="btn primary">Next email</button>';
+          slot.innerHTML = '<button type="button" class="btn primary">' + esc(CQ.missionI18n.ui('game.nextEmail')) + '</button>';
           const b = slot.querySelector('button');
           b.addEventListener('click', () => { i += 1; openMail(); view.scrollIntoView({ block: 'start' }); });
           b.focus({ preventScroll: true });

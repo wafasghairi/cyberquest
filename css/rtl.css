@@ -45,3 +45,12 @@ dialog:dir(rtl), .auth:dir(rtl) { text-align: right; }
   .side:dir(rtl) { border-left: 0; }
   .toasts:dir(rtl) { left: 1rem; }
 }
+
+/* Code, logs, addresses and typed answers stay left-to-right inside a translated page. */
+[dir="rtl"] code, [dir="rtl"] .code-block:not(.is-empty):not(.is-error), [dir="rtl"] .log-lines, [dir="rtl"] .log-line,
+[dir="rtl"] .hash-out, [dir="rtl"] .decode-in, [dir="rtl"] .bits, [dir="rtl"] .bit-bin, [dir="rtl"] .dtable td.mono {
+  direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .log-line, [dir="rtl"] .code-block:not(.is-empty):not(.is-error) { text-align: left; }
+/* Lookup tables keep the code in the left column. */
+[dir="rtl"] .dtable { direction: ltr; }
+[dir="rtl"] .dtable caption { direction: rtl; }

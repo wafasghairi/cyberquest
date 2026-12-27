@@ -15,7 +15,7 @@ CQ.games.choice = {
       const q = step.questions[qi];
       const opts = q.options.map((o, i) => ({ o, i })).sort(() => Math.random() - 0.5);
       let tries = 0;
-      root.innerHTML = '<p class="label">Question ' + (qi + 1) + ' of ' + total + '</p>' +
+      root.innerHTML = '<p class="label">' + esc(CQ.missionI18n.ui('game.question', { i: qi + 1, n: total })) + '</p>' +
         '<p class="question">' + g.render(q.q) + '</p>' + g.newTermsBox(q.q) +
         '<div class="options">' + opts.map(x => '<button type="button" class="option" data-i="' + x.i + '">' + esc(x.o.text) + '</button>').join('') + '</div>' +
         '<ul class="feedback" aria-live="polite"></ul><div class="row" id="q-next"></div>';
@@ -34,7 +34,7 @@ CQ.games.choice = {
         root.querySelectorAll('.option').forEach(b => { b.disabled = true; });
         if (qi + 1 < total) {
           const slot = root.querySelector('#q-next');
-          slot.innerHTML = '<button type="button" class="btn primary">Next question</button>';
+          slot.innerHTML = '<button type="button" class="btn primary">' + esc(CQ.missionI18n.ui('game.nextQuestion')) + '</button>';
           const nextBtn = slot.querySelector('button');
           nextBtn.addEventListener('click', () => { qi += 1; api.sound('click'); draw(); });
           nextBtn.focus({ preventScroll: true });

@@ -20,7 +20,7 @@ CQ.games.hashlab = {
       const p = step.puzzles[pi];
       let tries = 0;
       let over = false;
-      root.innerHTML = '<p class="label">Puzzle ' + (pi + 1) + ' of ' + total + '</p>' +
+      root.innerHTML = '<p class="label">' + esc(CQ.missionI18n.ui('game.puzzle', { i: pi + 1, n: total })) + '</p>' +
         '<p class="question">' + g.render(p.q) + '</p>' + g.newTermsBox(p.q) +
         '<div class="puzzle"></div><ul class="feedback" aria-live="polite"></ul><div class="row" id="q-next"></div>';
       const box = root.querySelector('.puzzle');
@@ -32,11 +32,11 @@ CQ.games.hashlab = {
         over = true;
         if (tries === 0 && !revealed) clean += 1;
         api.sound(revealed ? 'hint' : 'ok');
-        say('ok', (revealed ? '<strong>Answer shown.</strong> ' : '') + g.render(p.why) + g.newTermsBox(p.why));
+        say('ok', (revealed ? '<strong>' + esc(CQ.missionI18n.ui('game.shown')) + '</strong> ' : '') + g.render(p.why) + g.newTermsBox(p.why));
         box.querySelectorAll('button, input').forEach(el => { el.disabled = true; });
         const slot = root.querySelector('#q-next');
         if (pi + 1 < total) {
-          slot.innerHTML = '<button type="button" class="btn primary">Next puzzle</button>';
+          slot.innerHTML = '<button type="button" class="btn primary">' + esc(CQ.missionI18n.ui('game.nextPuzzle')) + '</button>';
           const b = slot.querySelector('button');
           b.addEventListener('click', () => { pi += 1; draw(); });
           b.focus({ preventScroll: true });
@@ -53,7 +53,7 @@ CQ.games.hashlab = {
         say('bad', esc(msg));
         const slot = root.querySelector('#q-next');
         if (tries >= 2 && reveal && !slot.querySelector('.reveal')) {
-          slot.innerHTML = '<button type="button" class="btn ghost reveal">Show answer (no points for this puzzle)</button>';
+          slot.innerHTML = '<button type="button" class="btn ghost reveal">' + esc(CQ.missionI18n.ui('game.showPuzzle')) + '</button>';
           slot.querySelector('.reveal').addEventListener('click', () => { slot.innerHTML = ''; reveal(); solved(true); });
         }
       }
@@ -80,9 +80,9 @@ CQ.games.hashlab = {
 
     function compare(p, box, solved) {
       const seen = {};
-      box.innerHTML = '<ul class="targets">' + p.texts.map((t, i) => '<li data-i="' + i + '"><span class="tick" aria-hidden="true">○</span> Hash <code>' + esc(t) + '</code></li>').join('') + '</ul>';
-      const h = hasher(box, 'Type here (exactly, letter case matters)');
-      box.insertAdjacentHTML('beforeend', '<ol class="hash-log" aria-label="Hashes you made"></ol>');
+      box.innerHTML = '<ul class="targets">' + p.texts.map((t, i) => '<li data-i="' + i + '"><span class="tick" aria-hidden="true">○</span> ' + esc(CQ.missionI18n.ui('game.hashWord')) + ' <code>' + esc(t) + '</code></li>').join('') + '</ul>';
+      const h = hasher(box, CQ.missionI18n.ui('game.typeExactly'));
+      box.insertAdjacentHTML('beforeend', '<ol class="hash-log" aria-label="' + esc(CQ.missionI18n.ui('game.yourHashes')) + '"></ol>');
       const log = box.querySelector('.hash-log');
       h.onHash((text, hash) => {
         const i = p.texts.indexOf(text);
@@ -100,13 +100,13 @@ CQ.games.hashlab = {
 
     function crack(p, box, solved, wrong) {
       const target = CQ.sha256(p.secret);
-      box.innerHTML = '<div class="leak"><span class="sim-tag">SIMULATED LEAK</span> <span class="label">account</span> <code>' + esc(p.account) + '</code>' +
-        '<p class="hash-row"><span class="label">leaked SHA-256</span><code class="hash-out target">' + target + '</code></p></div>' +
-        '<p class="label">Wordlist of common passwords: tap a word to hash it</p>' +
-        '<div class="chips wordlist">' + step.wordlist.map(w => '<button type="button" class="chip" data-w="' + esc(w) + '">' + esc(w) + '</button>').join('') + '</div>';
-      const h = hasher(box, 'Or type a guess');
-      box.insertAdjacentHTML('beforeend', '<p class="match-status mono" aria-live="polite">No match yet.</p>' +
-        '<div class="row"><button type="button" class="btn" id="not-in-list">Not in the wordlist</button></div>');
+      box.innerHTML = '<div class="leak"><span class="sim-tag">' + esc(CQ.missionI18n.ui('game.simLeak')) + '</span> <span class="label">' + esc(CQ.missionI18n.ui('game.account')) + '</span> <code>' + esc(p.account) + '</code>' +
+        '<p class="hash-row"><span class="label">' + esc(CQ.missionI18n.ui('game.leaked')) + '</span><code class="hash-out target">' + target + '</code></p></div>' +
+        '<p class="label">' + esc(CQ.missionI18n.ui('game.wordlist')) + '</p>' +
+        '<div class="chips wordlist">' + step.wordlist.map(w => '<button type="button" class="chip" dir="auto" data-w="' + esc(w) + '">' + esc(w) + '</button>').join('') + '</div>';
+      const h = hasher(box, CQ.missionI18n.ui('game.typeGuess'));
+      box.insertAdjacentHTML('beforeend', '<p class="match-status mono" aria-live="polite">' + esc(CQ.missionI18n.ui('game.noMatchYet')) + '</p>' +
+        '<div class="row"><button type="button" class="btn" id="not-in-list">' + esc(CQ.missionI18n.ui('game.notInList')) + '</button></div>');
       const status = box.querySelector('.match-status');
       box.querySelectorAll('.wordlist .chip').forEach(c => c.addEventListener('click', () => {
         c.classList.add('tried');
@@ -115,16 +115,16 @@ CQ.games.hashlab = {
       h.onHash((text, hash) => {
         api.sound('key');
         if (hash === target) {
-          status.textContent = 'MATCH: the password is "' + text + '"';
+          status.textContent = CQ.missionI18n.ui('game.match', { x: text });
           status.classList.add('is-match');
           if (p.inList) solved(false);
         } else {
-          status.textContent = text ? 'No match for "' + text + '".' : 'No match yet.';
+          status.textContent = text ? CQ.missionI18n.ui('game.noMatchFor', { x: text }) : CQ.missionI18n.ui('game.noMatchYet');
         }
       });
       box.querySelector('#not-in-list').addEventListener('click', () => {
-        if (!p.inList) { status.textContent = 'Not cracked: no word in the list matches.'; solved(false); return; }
-        wrong(p.wrongHint || 'It is in the list. Try every word, one by one.', () => h.set(p.secret));
+        if (!p.inList) { status.textContent = CQ.missionI18n.ui('game.notCracked'); solved(false); return; }
+        wrong(p.wrongHint || CQ.missionI18n.ui('game.itIsInList'), () => h.set(p.secret));
       });
     }
 

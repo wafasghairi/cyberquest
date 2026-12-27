@@ -16,6 +16,14 @@ CQ.mission = (() => {
   }
   const saved = m => { const r = CQ.state.get().resume; return r && r.id === m.id && r.i < m.steps.length && (r.i > 0 || r.lab) ? r : null; };
 
+  /* The mission on screen, in the language chosen right now. */
+  function load() {
+    run.m = CQ.missionI18n.mission(CQ.missions[run.m.id]);
+    return CQ.missionI18n.use(run.m.id);
+  }
+  /* Mission content keeps the English left-to-right layout until it is translated. */
+  const block = () => { const l = CQ.missionI18n.shown(); return ' dir="' + (l === 'ar' || l === 'tn' ? 'rtl' : 'ltr') + '" lang="' + (l === 'tn' ? 'ar-TN' : l) + '"'; };
+
   const title = () => t('m.title') + ' · ' + run.m.title;
 
   function start(id) {
@@ -24,9 +32,10 @@ CQ.mission = (() => {
     run = { m, i: -1, scores: [], hints: 0, stepHints: 0, stepOver: false };
     CQ.map.select(m.world);
     CQ.desk.maximize('ops', true);
-    CQ.feed.game('Agent ' + (CQ.state.get().codename || 'recruit') + ' connected to training target for "' + m.title + '".');
+    load();
+    CQ.feed.game('Agent ' + (CQ.state.get().codename || 'recruit') + ' connected to training target for "' + CQ.missions[id].title + '".');
     const mine = run;
-    CQ.fx.connect(m).then(() => { if (run === mine) briefing(); });
+    CQ.fx.connect(run.m).then(() => { if (run === mine) briefing(); });
     return true;
   }
 
@@ -34,7 +43,7 @@ CQ.mission = (() => {
   function top(sub, at) {
     const m = run.m;
     const list = CQ.progress.missionsOf(m.world);
-    const pos = list.indexOf(m) + 1;
+    const pos = list.findIndex(x => x.id === m.id) + 1;
     const w = CQ.progress.world(m.world);
     const n = m.steps.length;
     const circles = [T('m.briefing')].concat(m.steps.map((s, j) => String(j + 1))).concat(['✓']).map((label, j) => {
@@ -49,15 +58,16 @@ CQ.mission = (() => {
       '<h1 class="mission-h1" dir="auto">' + esc(m.title) + '</h1>' +
       '<div class="next-chips">' + CQ.hub.chips(m) + '</div>' +
       '<ol class="stepper" aria-label="' + esc(sub || '') + '">' + circles + '</ol>' +
-      (CQ.i18n.lang() !== 'en' ? '<p class="muted small lang-hint">' + T('m.contentNote') + '</p>' : '');
+      (CQ.i18n.lang() !== 'en' && !CQ.missionI18n.has(m.id) ? '<p class="muted small lang-hint">' + T('m.contentNote') + '</p>' : '');
   }
 
   function briefing() {
+    load();
     const b = run.m.briefing, old = saved(run.m);
     const lines = b.lines.map((l, i) => '<p class="term-line" style="animation-delay:' + (i * 0.3) + 's">' + g.render(l) + '</p>').join('');
     const el = CQ.ui.show(top(t('m.briefing'), -1) +
-      '<div class="en-block" dir="ltr" lang="en"><div class="term-window"><div class="term-bar"><span>halcyon-soc · team chat (simulated)</span><span>BRIEFING</span></div>' +
-      '<div class="term-body"><p class="term-from">From: ' + esc(b.from) + '</p>' + lines + '</div></div>' +
+      '<div class="en-block"' + block() + '><div class="term-window"><div class="term-bar"><span><bdi>halcyon-soc</bdi> · ' + esc(CQ.missionI18n.ui('game.teamChat')) + '</span><span>' + esc(CQ.missionI18n.ui('m.briefing')) + '</span></div>' +
+      '<div class="term-body"><p class="term-from">' + esc(CQ.missionI18n.ui('game.from')) + ' ' + esc(b.from) + '</p>' + lines + '</div></div>' +
       g.newTermsBox(b.lines) + '</div>' +
       '<div class="step-foot sticky"><button type="button" class="btn ghost" data-go="hub">' + T('m.backMap') + '</button><span class="row tight">' +
       (old ? '<button type="button" class="btn" id="go">' + T('m.restart') + '</button><button type="button" class="btn primary big" id="resume">' + T('m.resume') + '</button>'
@@ -78,6 +88,7 @@ CQ.mission = (() => {
   }
 
   function step() {
+    load();
     const m = run.m;
     const s = m.steps[run.i];
     run.stepHints = 0;
@@ -87,7 +98,7 @@ CQ.mission = (() => {
     run.list = s.hints || [];
     const hasHints = run.list.length > 0 || !!(game && game.ownHints);
     const el = CQ.ui.show(top(t('m.step', { i: run.i + 1, n: m.steps.length }), run.i) +
-      '<section class="panel step-panel"><div class="en-block" dir="ltr" lang="en"><h2>' + esc(s.title) + '</h2>' + intro + '<div id="game"></div>' +
+      '<section class="panel step-panel"><div class="en-block"' + block() + '><h2>' + esc(s.title) + '</h2>' + intro + '<div id="game"></div>' +
       (hasHints ? '<div class="hint-box" id="hints"><div class="row" style="margin:0"><button type="button" class="btn" id="hint-btn"></button>' +
         '<span class="muted small" dir="auto">' + T('m.hintNote') + '</span></div></div>' : '') + '</div>' +
       '<div class="step-foot sticky"><button type="button" class="btn ghost" data-go="hub">' + T('m.leave') + '</button><span id="next-slot"></span></div></section>', title());
@@ -174,6 +185,7 @@ CQ.mission = (() => {
   }
 
   function results() {
+    load();
     const m = run.m;
     const total = m.steps.reduce((a, s) => a + weight(s), 0);
     const score = Math.round(run.scores.reduce((a, x, i) => a + x * weight(m.steps[i]), 0) / total * 100);
@@ -190,7 +202,7 @@ CQ.mission = (() => {
       const w = weakestTip();
       banner = '<div class="result-banner"><p class="result-big bad glitch" data-text="' + T('m.denied') + '">' + T('m.denied') + '</p>' +
         '<p class="score-line">' + T('m.scoreNeed', { n: score, p: CQ.progress.PASS_MARK }) + '</p></div>' +
-        '<p class="fail-tip"><b>' + T('m.tip') + '</b> · ' + T('m.weakest', { t: w.title }) + ' <span dir="ltr" lang="en">' + g.render(w.tip) + '</span></p>';
+        '<p class="fail-tip"><b>' + T('m.tip') + '</b> · ' + T('m.weakest', { t: w.title }) + ' <span' + block() + '>' + g.render(w.tip) + '</span></p>';
     } else {
       banner = '<div class="result-banner"><p class="result-big ok glitch" data-text="' + T('m.secured') + '">' + T('m.secured') + '</p>' +
         '<p class="xp-count" dir="ltr">+<span id="xp-count">0</span> XP</p><p class="score-line">' + T('m.score', { n: score }) + '</p></div>';
@@ -204,7 +216,7 @@ CQ.mission = (() => {
     if (res.newBadges.length) {
       extra += '<p><strong>' + T(res.newBadges.length > 1 ? 'm.newBadges' : 'm.newBadge') + '</strong> <span dir="ltr">' + res.newBadges.map(b => esc(b.name) + ' (' + esc(b.desc) + ')').join(', ') + '</span></p>';
     }
-    const list = arr => '<ul class="check-list" dir="ltr" lang="en">' + arr.map(x => '<li>' + g.render(x) + '</li>').join('') + '</ul>';
+    const list = arr => '<ul class="check-list"' + block() + '>' + arr.map(x => '<li>' + g.render(x) + '</li>').join('') + '</ul>';
     const nextM = CQ.progress.nextMission(m.id);
 
     const el = CQ.ui.show(top(t('m.results'), m.steps.length) + '<section class="panel">' + banner +
@@ -215,7 +227,7 @@ CQ.mission = (() => {
       '<h2>' + T('m.ideas') + '</h2>' + list(m.debrief.learned) + (m.real ? CQ.guide.box(m.real) : '') +
       '<div class="step-foot sticky"><span class="row tight"><button type="button" class="btn ghost" data-go="hub">' + T('m.backMap') + '</button>' +
       '<button type="button" class="btn" id="replay">' + T('m.replay') + '</button></span>' +
-      (nextM ? '<button type="button" class="btn primary big" id="next-m"><span>' + T('m.next', { t: '' }) + '</span><b dir="auto">' + esc(nextM.title) + '</b></button>' : '') +
+      (nextM ? '<button type="button" class="btn primary big" id="next-m"><span>' + T('m.next', { t: '' }) + '</span><b dir="auto">' + esc(CQ.missionI18n.title(nextM)) + '</b></button>' : '') +
       '</div></section>', title());
 
     if (failed) CQ.fx.glitch(document.getElementById('win-ops'));
@@ -223,7 +235,7 @@ CQ.mission = (() => {
     el.querySelector('#replay').addEventListener('click', () => start(m.id));
     if (nextM) el.querySelector('#next-m').addEventListener('click', () => start(nextM.id));
 
-    CQ.feed.game((failed ? 'Training target still at risk: ' : 'System secured: ') + m.title + ' (' + score + '%).');
+    CQ.feed.game((failed ? 'Training target still at risk: ' : 'System secured: ') + CQ.missions[m.id].title + ' (' + score + '%).');
     res.newBadges.forEach(b => { CQ.ui.toast(t('m.badgeToast', { b: b.name })); CQ.feed.game('Badge earned: ' + b.name + '.'); });
     if (res.rankUp) CQ.ui.toast(t('m.promoToast', { r: rankName(res.rankUp) }));
   }
