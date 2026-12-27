@@ -34,4 +34,8 @@
     ['الأنترنت', 'الطلب يتعدّى على برشة روتورات وكابلات حتى يوصل للسيرفورات (أورديناتورات تجاوب على الطلبات).', 'أي واحد في الثنية ينجم يقرا ولا يبدّل أي حاجة تتبعث من غير تشفير.', 'استعمل HTTPS وعمرك ما تتعدّى على تنبيه متاع سرتيفيكا.'],
     ['البنكة', 'سيرفور البنكة يثبّت شكونك ويرجّعلك الجواب من نفس الثنية.', 'صفحة بنكة مزيّفة (فيشينغ) تلمّ المو دو باس متاعك.', 'حلّ الأبليكاسيون ولا اكتب الأدريسة وحدك، وشعّل MFA\u200f (إثبات ثاني زيادة على المو دو باس).']
   ]);
+  Object.assign(CQ.lang.en, {"journey.open":"Watch the journey","journey.back":"Back","journey.next":"Next","journey.play":"Play","journey.pause":"Pause","journey.on":"Defense is on","journey.off":"Defense is off","journey.plain":"Message not protected","journey.sealed":"Protected","journey.foe":"Attacker"});
+  Object.assign(CQ.lang.fr, {"journey.open":"Voir le voyage","journey.back":"Retour","journey.next":"Suivant","journey.play":"Lire","journey.pause":"Pause","journey.on":"Défense activée","journey.off":"Défense désactivée","journey.plain":"Message non protégé","journey.sealed":"Protégé","journey.foe":"Attaquant"});
+  Object.assign(CQ.lang.ar, {"journey.open":"شاهد الرحلة","journey.back":"السابق","journey.next":"التالي","journey.play":"تشغيل","journey.pause":"إيقاف مؤقت","journey.on":"الدفاع مفعّل","journey.off":"الدفاع معطّل","journey.plain":"رسالة غير محمية","journey.sealed":"محمية","journey.foe":"المهاجم"});
+  Object.assign(CQ.lang.tn, {"journey.open":"تفرّج في الرحلة","journey.back":"اللي قبل","journey.next":"اللي بعد","journey.play":"شغّل","journey.pause":"وقّف","journey.on":"الحماية مشعولة","journey.off":"الحماية مطفية","journey.plain":"ميساج موش محمي","journey.sealed":"محمي","journey.foe":"المهاجم"});
 })();
