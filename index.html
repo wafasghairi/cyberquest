@@ -75,6 +75,7 @@
           <button type="button" class="btn" id="auth-offline" data-i18n="auth.offline">Play offline this time</button>
         </div>
         <p class="auth-msg" id="auth-msg" role="alert"></p>
+        <button type="button" class="btn auth-go" id="auth-close" data-i18n="auth.later">Continue without an account</button>
         <p class="auth-note" data-i18n-html="auth.note">Accounts are run by Supabase, a free account service. Your password goes only to Supabase, which stores it scrambled (hashed). With Google or GitHub, CyberQuest gets only your email address. <a href="privacy.html" target="_blank" rel="noopener">Privacy and terms</a>. Your save holds your codename, XP and progress, nothing else.</p>
       </section>
       <p class="boot-greet" hidden></p>
@@ -108,6 +109,7 @@
         <div class="xpbar" id="tb-xpbar" role="progressbar" aria-label="Progress to next rank" data-i18n-aria="top.xpAria" aria-valuemin="0" aria-valuemax="100"><span id="tb-xpfill"></span></div>
       </div>
       <span class="sync" id="sync" role="status" hidden><span data-icon="cloud"></span><span id="sync-text"></span></span>
+      <button type="button" class="btn primary tb-signin" id="btn-signin" data-i18n="auth.signIn" hidden>Sign in</button>
       <label class="lang-pick"><span class="ico-globe" data-icon="globe"></span><select data-lang-pick aria-label="Language" data-i18n-aria="lang.label"></select></label>
       <div class="tb-actions">
         <button type="button" class="btn tb-btn" id="btn-guide" data-icon="flask"><span data-i18n="nav.realLab">Real Lab</span></button>

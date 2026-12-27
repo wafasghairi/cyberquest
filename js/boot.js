@@ -12,9 +12,21 @@ CQ.boot = (() => {
   ];
   const SHORT = ['Resuming session ........ OK', 'Verifying credentials ... OK'];
 
+  /* The sign-in panel on its own, opened from the top bar by a visitor who decided to join. */
+  async function signIn() {
+    const root = document.getElementById('boot');
+    root.querySelectorAll('.boot-lines, .granted, .boot-name, .boot-greet, .boot-skip').forEach(el => { el.hidden = true; });
+    root.classList.remove('out');
+    root.hidden = false;
+    if (await CQ.cloud.gate() === 'signed-in') location.reload(); // start again, now with the online save
+    else root.hidden = true;
+  }
+
   function run() {
     return new Promise(resolve => {
       const root = document.getElementById('boot');
+      // A visitor sees the site first: no start-up screen until they ask to sign in.
+      if (!CQ.cloud.needsGate() && (CQ.cloud.configured() || !CQ.state.get().codename)) { root.hidden = true; resolve(); return; }
       const out = root.querySelector('.boot-lines');
       const granted = root.querySelector('.granted');
       const form = document.getElementById('boot-name');
@@ -78,8 +90,9 @@ CQ.boot = (() => {
         // Online accounts: sign in here (does nothing when accounts are not set up).
         asking = true;
         skipNote.hidden = true;
-        await CQ.cloud.gate();
+        const how = await CQ.cloud.gate();
         asking = false;
+        if (how === 'guest') { root.hidden = true; resolve(); return; }
         returning = !!CQ.state.get().codename;
         await type(lines[lines.length - 1], returning ? 7 : 16);
         await wait(returning ? 40 : 90);
@@ -99,5 +112,5 @@ CQ.boot = (() => {
     });
   }
 
-  return { run };
+  return { run, signIn };
 })();

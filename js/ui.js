@@ -26,7 +26,7 @@ CQ.ui = (() => {
       pct = Math.round((s.xp - r.current.xp) / (r.next.xp - r.current.xp) * 100);
       next = t('top.xpNext', { xp: s.xp, left: r.next.xp - s.xp, rank: rankName(r.next) });
     }
-    document.getElementById('tb-codename').textContent = s.codename || '-';
+    document.getElementById('tb-codename').textContent = s.codename || t('top.guest');
     document.getElementById('tb-rank').textContent = rankName(r.current);
     document.getElementById('tb-xp').textContent = next;
     document.getElementById('tb-avatar').innerHTML = CQ.art.avatar(s.settings.avatar);

@@ -25,6 +25,15 @@ CQ.cloud = (() => {
   const web = () => location.protocol === 'http:' || location.protocol === 'https:';
   const here = () => (web() ? location.origin + location.pathname : undefined);
 
+  /* True when start-up has to talk to the account service: someone signed in before, or came back from
+     an email or Google / GitHub link. Everybody else sees the site straight away. */
+  function needsGate() {
+    if (!configured()) return false;
+    let stored = null;
+    try { stored = localStorage.getItem('cyberquest.auth'); } catch (e) { /* storage blocked */ }
+    return !!stored || /access_token|code=|type=recovery|error_description/.test(location.hash + location.search);
+  }
+
   /* ---------- status shown in the top bar and in Settings ---------- */
   function setStatus(s) {
     status = s;
@@ -79,7 +88,7 @@ CQ.cloud = (() => {
       else if (!remote || local.savedAt > remote.savedAt) await push();
     } else if (remote) {
       CQ.state.replace(remote);                     // a different player used this browser before
-    } else if (!owner && local.codename) {
+    } else if (!owner && (local.codename || local.xp || local.resume || Object.keys(local.missions).length)) {
       await push();                                 // first sign-in: progress made before accounts joins this account
     } else {
       CQ.state.wipe();                              // new account on a browser that held someone else's save
@@ -236,6 +245,7 @@ CQ.cloud = (() => {
       $('auth-tab-up').onclick = () => setMode('up');
       $('auth-retry').onclick = () => { $('auth-down').hidden = true; if (sb && user) finish('signed-in'); else start(); };
       $('auth-offline').onclick = () => { offline = true; finish('offline'); };
+      $('auth-close').onclick = () => { $('auth').hidden = true; msg(''); done('guest'); };
 
       $('auth-form').onsubmit = async e => {
         e.preventDefault();
@@ -318,7 +328,7 @@ CQ.cloud = (() => {
   }
 
   return {
-    gate, queue, push, signOut, configured,
+    gate, needsGate, queue, push, signOut, configured,
     user: () => user,
     status: () => status,
     savedTime: () => savedTime,

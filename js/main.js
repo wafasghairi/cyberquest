@@ -46,10 +46,14 @@
 
   await CQ.boot.run();
 
+  const join = document.getElementById('btn-signin');
+  join.hidden = !CQ.cloud.configured() || !!CQ.cloud.user();
+  join.addEventListener('click', () => CQ.boot.signIn());
+
   // Signing in may have loaded another save: redraw everything with it.
   CQ.settings.apply();
   CQ.hub.show();
   ready = true;
   CQ.term.greet();
-  CQ.feed.game(CQ.i18n.t('feed.signedIn', { who: CQ.state.get().codename }));
+  if (CQ.state.get().codename) CQ.feed.game(CQ.i18n.t('feed.signedIn', { who: CQ.state.get().codename }));
 })();
