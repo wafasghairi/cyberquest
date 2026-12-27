@@ -6,6 +6,10 @@ You are an agent on the security team of **Halcyon Freight**, a fictional shippi
 > Every company, person, file, email, alert and machine in this game is a **simulation**.
 > Nothing in it connects to or attacks a real system.
 
+**Play online:** https://cyberquest-gamma.vercel.app (or https://wafasghairi.github.io/cyberquest/)
+
+**Open source:** the code is on https://github.com/wafasghairi/cyberquest under the [MIT license](LICENSE).
+
 ## Play
 
 Worlds 4 to 8 contain real Python and SQL. The first time you open such a task, the browser downloads Python
