@@ -1,22 +1,25 @@
 /* CyberQuest: the Real Lab: guides for real Linux and virtual machines (texts in data/guides.js) */
 CQ.guide = (() => {
   const esc = s => CQ.ui.esc(s);
+  const t = (k, v) => CQ.i18n.t(k, v);
   const g = () => CQ.glossary;
   const ticks = () => CQ.state.get().setup;
   const find = id => CQ.data.guides.find(x => x.id === id);
   const doneOf = x => x.steps.filter(s => ticks().includes(s.id)).length;
 
   function list() {
-    const el = CQ.ui.show('<span class="label">Outside the game</span><h1>Real Lab</h1>' +
-      '<p>Every lab in CyberQuest runs in your browser, so <strong>you never have to install anything to play</strong>. When you want to use the same commands on real machines, these guides take you there step by step. All tools are free.</p>' +
-      '<ul class="mission-list">' + CQ.data.guides.map((x, i) => {
+    CQ.desk.maximize('ops', true);
+    const el = CQ.ui.show('<span class="label">' + esc(t('g.outside')) + '</span><h1>' + esc(t('g.title')) + '</h1>' +
+      '<p>' + t('g.intro') + '</p>' +
+      '<ul class="mission-list" dir="ltr" lang="en">' + CQ.data.guides.map((x, i) => {
         const n = doneOf(x), all = x.steps.length;
         return '<li><button type="button" class="mission-btn" data-guide="' + esc(x.id) + '"><span class="mission-code">' + (i + 1) + '</span>' +
           '<span><span class="mission-name">' + esc(x.title) + '</span><span class="mission-meta">' + esc(x.time + ' · ' + x.install) + '</span><span class="mission-meta">' + esc(x.when) + '</span></span>' +
-          '<span class="mission-state' + (n === all ? ' done' : '') + '">' + (n === all ? 'DONE' : n + '/' + all) + '</span></button></li>';
+          '<span class="mission-state' + (n === all ? ' done' : '') + '">' + (n === all ? esc(t('g.done')) : n + '/' + all) + '</span></button></li>';
       }).join('') + '</ul>' +
-      '<div class="fail-tip next-world" style="margin-top:1rem"><b>NOT SURE?</b> Start with 1. Do 2 when you reach World 3. You only need 3 later. Read 4 before you attack anything outside this game.</div>' +
-      '<div class="row"><button type="button" class="btn" data-go="hub">Back to map</button></div>', 'REAL LAB');
+      '<div class="fail-tip next-world" style="margin-top:1rem">' + t('g.notSure') + '</div>' +
+      '<div class="row"><button type="button" class="btn" data-go="hub">' + esc(t('m.backMap')) + '</button></div>', t('g.title'));
+    CQ.screens.remember('guides');
     return el;
   }
 
@@ -24,24 +27,24 @@ CQ.guide = (() => {
     const x = find(id);
     if (!x) { list(); return; }
     CQ.desk.maximize('ops', true);
-    const el = CQ.ui.show('<span class="label">Real Lab · ' + esc(x.time) + ' · ' + esc(x.install) + '</span><h1>' + esc(x.title) + '</h1>' +
+    const el = CQ.ui.show('<div dir="ltr" lang="en"><span class="label">' + esc(t('g.title')) + ' · ' + esc(x.time) + ' · ' + esc(x.install) + '</span><h1>' + esc(x.title) + '</h1>' +
       '<p>' + g().render(x.goal) + '</p><p class="muted small">' + g().render(x.note) + '</p>' +
-      '<div class="xpbar guide-bar" role="progressbar" aria-label="Steps done" aria-valuemin="0" aria-valuemax="' + x.steps.length + '"><span></span></div>' +
+      '<div class="xpbar guide-bar" role="progressbar" aria-label="' + esc(t('g.stepsAria')) + '" aria-valuemin="0" aria-valuemax="' + x.steps.length + '"><span></span></div>' +
       '<p class="mono small guide-count" aria-live="polite"></p><ol class="guide-steps">' + x.steps.map((s, i) => '<li class="panel guide-step">' +
         '<div class="guide-head"><h2>' + (i + 1) + '. ' + esc(s.title) + '</h2>' + (s.where ? '<span class="label">' + esc(s.where) + '</span>' : '') + '</div>' +
         '<p>' + g().render(s.text) + '</p>' +
-        (s.cmd || []).map(c => '<div class="guide-cmd"><code>' + esc(c) + '</code><button type="button" class="btn" data-copy="' + esc(c) + '">Copy</button></div>').join('') +
+        (s.cmd || []).map(c => '<div class="guide-cmd"><code>' + esc(c) + '</code><button type="button" class="btn" data-copy="' + esc(c) + '">' + esc(t('g.copy')) + '</button></div>').join('') +
         (s.links ? '<p>' + s.links.map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.name) + ' ↗</a>').join(' &nbsp; ') + '</p>' : '') +
-        (s.expect ? '<p class="guide-expect"><b>You should see:</b> ' + g().render(s.expect) + '</p>' : '') +
-        (s.fail ? '<details><summary>It does not work</summary><p>' + g().render(s.fail) + '</p></details>' : '') +
-        '<label class="toggle"><input type="checkbox" data-tick="' + esc(s.id) + '"' + (ticks().includes(s.id) ? ' checked' : '') + '> ' + (s.expect ? 'Done' : 'Understood') + '</label></li>').join('') + '</ol>' +
-      (x.undo ? '<details class="panel"><summary>How to remove it</summary><p>' + g().render(x.undo) + '</p></details>' : '') +
-      '<p class="muted small">Programs and websites change. If a page looks different, trust the official page over this guide.</p>' +
-      '<div class="row"><button type="button" class="btn" id="guide-all">All guides</button><button type="button" class="btn" data-go="hub">Back to map</button></div>', 'REAL LAB // ' + x.title.toUpperCase());
+        (s.expect ? '<p class="guide-expect"><b>' + esc(t('g.expect')) + '</b> ' + g().render(s.expect) + '</p>' : '') +
+        (s.fail ? '<details><summary>' + esc(t('g.fail')) + '</summary><p>' + g().render(s.fail) + '</p></details>' : '') +
+        '<label class="toggle"><input type="checkbox" data-tick="' + esc(s.id) + '"' + (ticks().includes(s.id) ? ' checked' : '') + '> ' + esc(s.expect ? t('g.done') : t('g.understood')) + '</label></li>').join('') + '</ol>' +
+      (x.undo ? '<details class="panel"><summary>' + esc(t('g.remove')) + '</summary><p>' + g().render(x.undo) + '</p></details>' : '') +
+      '</div><p class="muted small">' + esc(t('g.change')) + '</p>' +
+      '<div class="row"><button type="button" class="btn" id="guide-all">' + esc(t('g.all')) + '</button><button type="button" class="btn" data-go="hub">' + esc(t('m.backMap')) + '</button></div>', t('g.title') + ' · ' + x.title);
 
     const count = () => {
       const n = doneOf(x);
-      el.querySelector('.guide-count').textContent = n + ' of ' + x.steps.length + ' steps done' + (n === x.steps.length ? '. Well done!' : '');
+      el.querySelector('.guide-count').textContent = t('g.count', { n, total: x.steps.length }) + (n === x.steps.length ? t('g.wellDone') : '');
       el.querySelector('.guide-bar').setAttribute('aria-valuenow', String(n));
       el.querySelector('.guide-bar span').style.width = (n / x.steps.length * 100) + '%';
     };
@@ -57,8 +60,8 @@ CQ.guide = (() => {
     }));
     el.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
       const ok = await copy(b.dataset.copy);
-      b.textContent = ok ? 'Copied' : 'Select it by hand';
-      setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+      b.textContent = t(ok ? 'g.copied' : 'g.copyHand');
+      setTimeout(() => { b.textContent = t('g.copy'); }, 1800);
     }));
   }
 
@@ -75,8 +78,8 @@ CQ.guide = (() => {
   }
 
   /* The "Do it for real" box on a mission's result page. */
-  const box = real => '<div class="newterms"><span class="label">Do it for real (optional)</span><p>' + g().render(real.text) + '</p>' +
-    '<button type="button" class="btn" data-guide="' + esc(real.guide) + '">No Linux yet? Guide: ' + esc(find(real.guide).title) + '</button></div>';
+  const box = real => '<div class="newterms"><span class="label">' + esc(t('g.forReal')) + '</span><p dir="ltr" lang="en">' + g().render(real.text) + '</p>' +
+    '<button type="button" class="btn" data-guide="' + esc(real.guide) + '">' + esc(t('g.noLinux', { t: find(real.guide).title })) + '</button></div>';
 
   /* Any button with data-guide opens that guide. */
   document.addEventListener('click', e => {

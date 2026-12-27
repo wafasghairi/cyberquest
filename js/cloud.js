@@ -8,6 +8,7 @@ CQ.cloud = (() => {
   const OWNER = 'cyberquest.owner';     // which account the save in this browser belongs to
   const TABLE = 'saves';
   const cfg = CQ.cloudConfig || {};
+  const t = (k, v) => CQ.i18n.t(k, v);
 
   let sb = null;          // Supabase client
   let user = null;        // signed-in user { id, email }
@@ -32,10 +33,9 @@ CQ.cloud = (() => {
     if (!box) return;
     box.hidden = !user;
     box.className = 'sync is-' + s;
-    const t = { saved: 'Saved online', saving: 'Saving…', error: 'Not saved online', offline: 'Offline' }[s] || '';
-    $('sync-text').textContent = t;
-    box.title = s === 'error' ? 'Your progress is safe in this browser. CyberQuest tries again at your next save.'
-      : s === 'offline' ? 'Playing offline: progress is saved in this browser only until you sign in again.' : t;
+    const label = { saved: t('sync.saved'), saving: t('sync.saving'), error: t('sync.error'), offline: t('sync.offline') }[s] || '';
+    $('sync-text').textContent = label;
+    box.title = s === 'error' ? t('sync.errorTip') : s === 'offline' ? t('sync.offlineTip') : label;
     if (CQ.settings && CQ.settings.refreshAccount) CQ.settings.refreshAccount();
   }
 
@@ -126,12 +126,18 @@ CQ.cloud = (() => {
     mode = m;
     $('auth-tab-in').setAttribute('aria-selected', String(m === 'in'));
     $('auth-tab-up').setAttribute('aria-selected', String(m === 'up'));
-    $('auth-submit').textContent = m === 'in' ? 'Sign in' : 'Create account';
+    $('auth-submit').textContent = t(m === 'in' ? 'auth.signIn' : 'auth.create');
     $('auth-pass').autocomplete = m === 'in' ? 'current-password' : 'new-password';
-    $('auth-pass-help').textContent = m === 'up' ? '(at least 8 characters)' : '';
+    $('auth-pass-help').textContent = m === 'up' ? t('auth.min8') : '';
     $('auth-forgot').hidden = m !== 'in';
     msg('');
   }
+  // Language changed on the login screen: relabel the submit button without clearing anything.
+  CQ.i18n.onChange(() => {
+    if ($('auth-submit')) $('auth-submit').textContent = t(mode === 'in' ? 'auth.signIn' : 'auth.create');
+    if ($('auth-pass-help')) $('auth-pass-help').textContent = mode === 'up' ? t('auth.min8') : '';
+    if (user || offline) setStatus(status);
+  });
   function show(part) {
     $('auth').hidden = false;
     $('auth-form').hidden = part !== 'form';
@@ -142,10 +148,10 @@ CQ.cloud = (() => {
     setTimeout(() => first.focus(), 30);
   }
   const plain = e => {
-    const t = String((e && e.message) || e || '');
-    if (/fetch|network/i.test(t)) return 'Could not reach the account service. Check your internet connection and try again.';
-    if (/relation|does not exist|schema cache/i.test(t)) return 'The online save table is missing. Run the SQL from SETUP-ACCOUNTS.md in Supabase.';
-    return t || 'Something went wrong. Try again.';
+    const x = String((e && e.message) || e || '');
+    if (/fetch|network/i.test(x)) return t('auth.net');
+    if (/relation|does not exist|schema cache/i.test(x)) return t('auth.table');
+    return x || t('auth.generic');
   };
 
   /* Resolves once the player is signed in, chose to play offline, or accounts are not set up. */
@@ -154,7 +160,7 @@ CQ.cloud = (() => {
     return new Promise(done => {
       const finish = async how => {
         try {
-          if (how === 'signed-in') { msg('Loading your save…', true); await pull(); }
+          if (how === 'signed-in') { msg(t('auth.loading'), true); await pull(); }
         } catch (e) {
           busy(false);
           msg(plain(e));
@@ -170,7 +176,7 @@ CQ.cloud = (() => {
 
       async function start() {
         busy(true);
-        msg('Connecting to the account service…', true);
+        msg(t('auth.connecting'), true);
         try {
           await loadSdk();
           client();
@@ -192,7 +198,7 @@ CQ.cloud = (() => {
             await socialButtons();
             const err = /error_description=([^&]+)/.exec(location.hash + '&' + location.search);
             if (err) {
-              msg('Sign-in was not completed: ' + decodeURIComponent(err[1].replace(/\+/g, ' ')));
+              msg(t('auth.notCompleted', { why: decodeURIComponent(err[1].replace(/\+/g, ' ')) }));
               history.replaceState(null, '', location.pathname);
             }
           }
@@ -217,7 +223,7 @@ CQ.cloud = (() => {
             if (!b.hidden) any = true;
             b.onclick = async () => {
               busy(true);
-              msg('Opening ' + b.textContent.replace('Continue with ', '') + '…', true);
+              msg(t('auth.opening', { name: b.dataset.provider === 'github' ? 'GitHub' : 'Google' }), true);
               const { error } = await sb.auth.signInWithOAuth({ provider: b.dataset.provider, options: { redirectTo: here() } });
               if (error) { busy(false); msg(plain(error)); }
             };
@@ -235,10 +241,10 @@ CQ.cloud = (() => {
         e.preventDefault();
         const email = $('auth-email').value.trim();
         const pass = $('auth-pass').value;
-        if (!/^\S+@\S+\.\S+$/.test(email)) { msg('Type a valid email address.'); $('auth-email').focus(); return; }
-        if (pass.length < 8) { msg('The password needs at least 8 characters.'); $('auth-pass').focus(); return; }
+        if (!/^\S+@\S+\.\S+$/.test(email)) { msg(t('auth.badEmail')); $('auth-email').focus(); return; }
+        if (pass.length < 8) { msg(t('auth.short')); $('auth-pass').focus(); return; }
         busy(true);
-        msg(mode === 'in' ? 'Signing in…' : 'Creating your account…', true);
+        msg(t(mode === 'in' ? 'auth.signingIn' : 'auth.creating'), true);
         try {
           if (mode === 'in') {
             const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
@@ -257,25 +263,25 @@ CQ.cloud = (() => {
               await finish('signed-in');
             } else {
               setMode('in');
-              msg('Account created. Open the confirmation email we sent to ' + email + ', click its link, then sign in here.', true);
+              msg(t('auth.created', { email }), true);
             }
           }
         } catch (err) {
           busy(false);
-          msg(/invalid login/i.test(String(err.message)) ? 'Wrong email or password.' : /not confirmed/i.test(String(err.message))
-            ? 'Confirm your email first: open the link in the email we sent you, then sign in.' : plain(err));
+          msg(/invalid login/i.test(String(err.message)) ? t('auth.wrong') : /not confirmed/i.test(String(err.message))
+            ? t('auth.confirmFirst') : plain(err));
         }
       };
 
       $('auth-forgot').onclick = async () => {
         const email = $('auth-email').value.trim();
-        if (!/^\S+@\S+\.\S+$/.test(email)) { msg('Type your email address above first, then press "Forgot your password?" again.'); $('auth-email').focus(); return; }
-        if (!web()) { msg('Password reset links only work on the published website, not on a file opened from your computer.'); return; }
+        if (!/^\S+@\S+\.\S+$/.test(email)) { msg(t('auth.forgotFirst')); $('auth-email').focus(); return; }
+        if (!web()) { msg(t('auth.webOnly')); return; }
         busy(true);
         try {
           const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: here() });
           if (error) throw error;
-          msg('If an account exists for ' + email + ', a reset link is on its way. Open it in this browser.', true);
+          msg(t('auth.resetSent', { email }), true);
         } catch (err) { msg(plain(err)); }
         busy(false);
       };
@@ -283,7 +289,7 @@ CQ.cloud = (() => {
       $('auth-newpass').onsubmit = async e => {
         e.preventDefault();
         const pass = $('auth-pass2').value;
-        if (pass.length < 8) { msg('The password needs at least 8 characters.'); return; }
+        if (pass.length < 8) { msg(t('auth.short')); return; }
         busy(true);
         try {
           const { error } = await sb.auth.updateUser({ password: pass });
@@ -291,7 +297,7 @@ CQ.cloud = (() => {
           recovering = false;
           $('auth-pass2').value = '';
           busy(false);
-          CQ.ui && CQ.ui.toast && setTimeout(() => CQ.ui.toast('New password saved'), 1500);
+          CQ.ui && CQ.ui.toast && setTimeout(() => CQ.ui.toast(t('auth.passSaved')), 1500);
           await finish('signed-in');
         } catch (err) { busy(false); msg(plain(err)); }
       };

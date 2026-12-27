@@ -56,7 +56,7 @@ CQ.boot = (() => {
           form.addEventListener('submit', function onSubmit(e) {
             e.preventDefault();
             if (!CQ.state.setCodename(input.value)) {
-              error.textContent = 'Use 2 to 16 letters, numbers, - or _ (no spaces).';
+              error.textContent = CQ.i18n.t('boot.codenameBad');
               CQ.audio.play('bad');
               return;
             }
@@ -88,8 +88,7 @@ CQ.boot = (() => {
         await wait(returning ? 550 : 1100);
         if (!returning) await askName();
         greet.hidden = false;
-        greet.innerHTML = (returning ? 'Welcome back, ' : 'Welcome, ') + '<b></b>.';
-        greet.querySelector('b').textContent = CQ.state.get().codename;
+        greet.textContent = CQ.i18n.t(returning ? 'boot.welcomeBack' : 'boot.welcome', { name: CQ.state.get().codename });
         await wait(returning ? 600 : 1200);
 
         document.removeEventListener('keydown', skip);

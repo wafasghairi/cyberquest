@@ -35,7 +35,9 @@ with an email and password (through Supabase). Progress then follows each player
   reopen from the dock at the bottom. **Phone:** the dock becomes tabs.
 - **Real Lab:** optional step-by-step guides for real Linux: OverTheWire Bandit, WSL, Kali in VirtualBox, and safety rules.
   Nothing has to be installed to play. Finished steps are saved.
-- **Settings:** sound (off until you turn it on), animations, matrix rain, accent colour, codename, save tools.
+- **Languages:** English, Arabic, French and Tunisian (Derja), picked from the globe menu in the top bar or on the start screen. Arabic and Tunisian switch the page to right-to-left. Menus, buttons and messages are translated (texts in `data/lang/`); mission stories, labs and the terminal stay in English for now.
+- **Next up:** the home panel always shows one clear next mission with a big start button, and each world's missions as a numbered path.
+- **Settings:** sound (off until you turn it on), animations, matrix rain (off for new players), terminal and alerts on the home screen (folded by default), language, accent colour, codename, save tools.
   Animations and rain also stop when your device asks for reduced motion.
 
 ## Current content

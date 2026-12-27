@@ -17,7 +17,7 @@ CQ.state = (() => {
     setup: [],             // Real Lab guide steps ticked off
     resume: null,          // an unfinished mission: { id, i, scores, hints, lab: { at, scores } }
     // soundChosen: true once the player has switched sound on or off themselves
-    settings: { sound: false, soundChosen: false, motion: true, rain: true, theme: 'green', avatar: 'operator' }
+    settings: { sound: false, soundChosen: false, motion: true, rain: false, theme: 'green', avatar: 'operator' }
   });
 
   let s = fresh();

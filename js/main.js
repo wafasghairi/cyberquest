@@ -4,8 +4,17 @@
   CQ.settings.apply();
   CQ.settings.bind();
   CQ.art.paint();
+  CQ.i18n.bind();
   document.getElementById('side-art').innerHTML = CQ.art.FIGURE;
   CQ.desk.init();
+
+  // Changing the language redraws whatever is on screen (a running mission goes back to its world).
+  let ready = false;
+  CQ.i18n.onChange(() => {
+    CQ.ui.player();
+    CQ.desk.relabel();
+    if (ready && !CQ.mission.running()) CQ.screens.refresh();
+  });
 
   document.getElementById('btn-home').addEventListener('click', () => CQ.hub.show());
   document.getElementById('btn-guide').addEventListener('click', () => { CQ.desk.maximize('ops', true); CQ.guide.list(); });
@@ -29,16 +38,6 @@
   // Soft click sound for every button (only if sound is on).
   document.addEventListener('click', e => { if (e.target.closest('button')) CQ.audio.play('click'); }, true);
 
-  // Live clock in the top bar.
-  const clock = document.getElementById('clock');
-  const tick = () => {
-    const now = new Date();
-    clock.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-    clock.dateTime = now.toISOString();
-  };
-  tick();
-  setInterval(tick, 1000);
-
   await CQ.loader.loadMissions();
   CQ.term.init();
   CQ.feed.init();
@@ -50,6 +49,7 @@
   // Signing in may have loaded another save: redraw everything with it.
   CQ.settings.apply();
   CQ.hub.show();
+  ready = true;
   CQ.term.greet();
   CQ.feed.game('Agent ' + CQ.state.get().codename + ' signed in to the training network.');
 })();

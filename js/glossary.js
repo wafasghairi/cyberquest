@@ -28,7 +28,7 @@ CQ.glossary = (() => {
     if (!fresh.length) return '';
     fresh.forEach(k => seen.push(k));
     CQ.state.save();
-    return '<div class="newterms"><span class="label">New term' + (fresh.length > 1 ? 's' : '') + '</span><dl>' +
+    return '<div class="newterms"><span class="label">' + esc(CQ.i18n.t(fresh.length > 1 ? 'hub.newTerms' : 'hub.newTerm')) + '</span><dl dir="ltr" lang="en">' +
       fresh.map(k => '<dt>' + esc(CQ.data.terms[k].term) + '</dt><dd>' + esc(CQ.data.terms[k].def) + '</dd>').join('') +
       '</dl></div>';
   }

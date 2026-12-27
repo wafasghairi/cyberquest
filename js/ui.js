@@ -18,14 +18,16 @@ CQ.ui = (() => {
   function player() {
     const s = CQ.state.get();
     const r = CQ.progress.rank(s.xp);
+    const t = CQ.i18n.t;
+    const rankName = k => CQ.i18n.maybe('rank.' + k.name, k.name);
     let pct = 100;
-    let next = s.xp + ' XP · top rank';
+    let next = t('top.xpTop', { xp: s.xp });
     if (r.next) {
       pct = Math.round((s.xp - r.current.xp) / (r.next.xp - r.current.xp) * 100);
-      next = s.xp + ' XP \u2192 ' + r.next.xp + ' XP to ' + r.next.name;
+      next = t('top.xpNext', { xp: s.xp, left: r.next.xp - s.xp, rank: rankName(r.next) });
     }
     document.getElementById('tb-codename').textContent = s.codename || '-';
-    document.getElementById('tb-rank').textContent = r.current.name;
+    document.getElementById('tb-rank').textContent = rankName(r.current);
     document.getElementById('tb-xp').textContent = next;
     document.getElementById('tb-avatar').innerHTML = CQ.art.avatar(s.settings.avatar);
     document.getElementById('tb-xpbar').setAttribute('aria-valuenow', String(pct));
@@ -45,12 +47,14 @@ CQ.ui = (() => {
     const seen = CQ.state.get().seenTerms;
     const keys = Object.keys(CQ.data.terms).filter(k => seen.includes(k))
       .sort((a, b) => CQ.data.terms[a].term.localeCompare(CQ.data.terms[b].term));
+    const t = CQ.i18n.t;
     const list = keys.length
-      ? '<dl class="glossary-list">' + keys.map(k => '<dt>' + esc(CQ.data.terms[k].term) + '</dt><dd>' + esc(CQ.data.terms[k].def) + '</dd>').join('') + '</dl>'
-      : '<p class="muted">No terms yet. Every new word you meet in a mission is added here.</p>';
+      ? '<dl class="glossary-list" dir="ltr" lang="en">' + keys.map(k => '<dt>' + esc(CQ.data.terms[k].term) + '</dt><dd>' + esc(CQ.data.terms[k].def) + '</dd>').join('') + '</dl>'
+      : '<p class="muted">' + esc(t('s.glossaryEmpty')) + '</p>';
     CQ.desk.maximize('ops', true);
-    show('<h1>Glossary</h1><p class="muted">The terms you have met so far (' + keys.length + ' of ' + Object.keys(CQ.data.terms).length + ').</p>' + list +
-      '<div class="row"><button type="button" class="btn" data-go="hub">Back to home</button></div>', 'GLOSSARY');
+    show('<h1>' + esc(t('s.glossary')) + '</h1><p class="muted">' + esc(t('s.glossaryIntro', { n: keys.length, total: Object.keys(CQ.data.terms).length })) + '</p>' + list +
+      '<div class="row"><button type="button" class="btn" data-go="hub">' + esc(t('s.backHome')) + '</button></div>', t('s.glossary'));
+    CQ.screens.remember('glossary');
   }
 
   const profileScreen = () => CQ.screens.profile();

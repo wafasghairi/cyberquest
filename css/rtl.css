@@ -1,0 +1,47 @@
+/* CyberQuest: right-to-left layout for Arabic and Tunisian.
+   :dir(rtl) only matches right-to-left parts of the page, so the English mission texts
+   (marked dir="ltr") keep their normal layout inside an Arabic page. */
+
+/* Arabic letters must stay joined: no letter spacing, no capitals trick. */
+[dir="rtl"] body, [dir="rtl"] body * { letter-spacing: 0 !important; }
+[dir="rtl"] body { font-family: "IBM Plex Sans Arabic", var(--sans); }
+[dir="rtl"] h1:dir(rtl), [dir="rtl"] h2:dir(rtl), [dir="rtl"] h3:dir(rtl), [dir="rtl"] .wd-kicker, [dir="rtl"] .win-bar,
+[dir="rtl"] .btn:dir(rtl), [dir="rtl"] .label:dir(rtl), [dir="rtl"] .boot-name label { font-family: "IBM Plex Sans Arabic", var(--sans); }
+[dir="rtl"] .en-block, [dir="rtl"] [dir="ltr"] { text-align: left; }
+
+/* Top bar */
+.brand:dir(rtl) { border-right: 0; border-left: 1px solid var(--line); padding: 0.2rem 0 0.2rem 1.4rem; }
+.who:dir(rtl) { border-right: 0; border-left: 1px solid var(--line); padding: 0.15rem 0 0.15rem 1.2rem; text-align: right; }
+.who-row b:dir(rtl) { margin-left: 0; margin-right: 0.25rem; }
+.chev .ico:dir(rtl) { margin-left: 0; margin-right: 0.25rem; }
+.who-menu:dir(rtl) { left: auto; right: 0; }
+.who-menu button:dir(rtl) { text-align: right; }
+
+/* Side menu */
+.side:dir(rtl) { border-right: 0; border-left: 1px solid var(--line); }
+.side-btn:dir(rtl) { text-align: right; padding: 0.4rem 1.4rem 0.4rem 1.1rem; }
+.side-btn.is-on:dir(rtl) { background: linear-gradient(270deg, rgba(var(--green-rgb), 0.28), rgba(var(--green-rgb), 0.06)); }
+.side-btn.is-on:dir(rtl)::before { left: auto; right: 0; }
+.side-motto:dir(rtl)::after { right: auto; left: 0; }
+
+/* Panels */
+.win-bar:dir(rtl) { padding: 0.35rem 1.1rem 0.35rem 0.6rem; }
+.wd:dir(rtl) { padding-left: 0; padding-right: 1.2rem; }
+.wd:dir(rtl)::before { left: auto; right: 0; }
+.newterms:dir(rtl) { border-left: 0; border-right: 4px solid var(--green); border-radius: 10px 0 0 10px; }
+.lab-learn:dir(rtl) { border-left: 0; border-right: 3px solid var(--green-dim); border-radius: var(--radius) 0 0 var(--radius); }
+.mission-btn:dir(rtl) { text-align: right; }
+.mission-btn:dir(rtl):hover:not(:disabled) { transform: translateX(-3px); }
+.toasts:dir(rtl) { right: auto; left: 1rem; }
+.arrow:dir(rtl) .ico { transform: scaleX(-1); }
+
+/* Dialogs and forms */
+dialog:dir(rtl), .auth:dir(rtl) { text-align: right; }
+.lang-pick select:dir(rtl) { padding: 0.4rem 0.1rem 0.4rem 0.6rem; }
+.lang-pick:dir(rtl) { padding: 0 0.7rem 0 0.3rem; }
+
+@media (max-width: 820px) {
+  .brand:dir(rtl), .who:dir(rtl) { border: 0; padding-left: 0; }
+  .side:dir(rtl) { border-left: 0; }
+  .toasts:dir(rtl) { left: 1rem; }
+}

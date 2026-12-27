@@ -34,9 +34,9 @@ CQ.fx = (() => {
   function connect(mission) {
     if (!motion()) return Promise.resolve();
     return new Promise(resolve => {
-      const el = CQ.ui.show('<div class="connect"><span class="label">Establishing link</span>' +
-        '<div class="connect-lines" aria-live="polite"></div><div class="cbar"><span></span></div>' +
-        '<p class="small muted">Click or press any key to skip</p></div>', 'CONNECTING // ' + mission.title.toUpperCase());
+      const el = CQ.ui.show('<div class="connect"><span class="label">' + CQ.ui.esc(CQ.i18n.t('fx.link')) + '</span>' +
+        '<div class="connect-lines" aria-live="polite" dir="ltr"></div><div class="cbar"><span></span></div>' +
+        '<p class="small muted">' + CQ.ui.esc(CQ.i18n.t('fx.skip')) + '</p></div>', CQ.i18n.t('m.title') + ' · ' + mission.title);
       const lines = [
         ['> target: training-range.halcyon-freight.example', ''],
         ['> type: SIMULATED TARGET (no real machine)', 'warn'],

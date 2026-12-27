@@ -1,25 +1,40 @@
-/* CyberQuest: hub: map + the selected world's missions in the Ops window */
+/* CyberQuest: hub: map + the selected world's missions in the Ops window.
+   The world panel shows, from top to bottom: the world, its progress, ONE clear "next mission" button,
+   then every mission of the world as a numbered path. */
 CQ.hub = (() => {
   const esc = s => CQ.ui.esc(s);
+  const t = (k, v) => CQ.i18n.t(k, v);
   const P = () => CQ.progress;
   const st = () => CQ.state.get();
 
-  function missionRow(m) {
-    const rec = CQ.state.get().missions[m.id];
+  const worldName = w => CQ.i18n.maybe('world.' + w.n + '.name', w.name);
+  const worldTag = w => CQ.i18n.maybe('world.' + w.n + '.tag', w.tagline);
+  const level = l => CQ.i18n.maybe('level.' + l, l);
+  const chip = (text, cls) => '<span class="tag-chip' + (cls ? ' ' + cls : '') + '">' + esc(text) + '</span>';
+
+  /* The small labels under a mission name: level, minutes, XP (and the pass mark of a boss). */
+  function chips(m) {
+    return (m.level ? chip(level(m.level)) : '') + chip(t('m.min', { n: m.minutes })) + chip(t('m.xp', { n: m.xp }), 'xp') +
+      (m.boss ? chip(t('m.pass', { n: P().PASS_MARK }), 'boss') : '');
+  }
+
+  /* One mission as a row: a numbered circle (a tick once done, a lock while closed), its name, its labels, its state. */
+  function missionRow(m, i, next) {
+    const rec = st().missions[m.id];
     const open = P().missionUnlocked(m.id);
-    let state = open ? 'READY' : 'LOCKED';
-    if (rec) state = 'BEST ' + rec.best + '%';
-    const meta = open ? ((m.level ? m.level + ' · ' : '') + m.minutes + ' min · ' + m.xp + ' XP' + (m.boss ? ' · pass ' + P().PASS_MARK + '%' : ''))
-      : 'Finish the previous mission to unlock.';
-    return '<li><button type="button" class="mission-btn" data-mission="' + esc(m.id) + '"' + (open ? '' : ' disabled') + '>' +
-      '<span class="mission-code">' + esc(m.boss ? 'BOSS' : m.code) + '</span>' +
-      '<span><span class="mission-name">' + esc(m.title) + '</span><span class="mission-meta">' + esc(meta) + '</span></span>' +
-      '<span class="mission-state' + (rec ? ' done' : '') + '">' + state + '</span></button></li>';
+    const cls = rec ? 'is-done' : !open ? 'is-locked' : next && next.id === m.id ? 'is-next' : 'is-open';
+    const num = rec ? CQ.art.icon('check') : !open ? CQ.art.icon('lock') : m.boss ? esc(t('m.boss')) : String((i || 0) + 1);
+    const state = rec ? t('m.best', { n: rec.best }) : open ? t('m.ready') : t('m.locked');
+    const meta = open ? chips(m) : '<span class="muted small">' + esc(t('m.unlockPrev')) + '</span>';
+    return '<li><button type="button" class="mission-btn ' + cls + (m.boss ? ' is-boss' : '') + '" data-mission="' + esc(m.id) + '"' + (open ? '' : ' disabled') + '>' +
+      '<span class="mission-num" aria-hidden="true">' + num + '</span>' +
+      '<span class="mission-body"><span class="mission-name" dir="auto">' + esc(m.title) + '</span><span class="mission-meta">' + meta + '</span></span>' +
+      '<span class="mission-state' + (rec ? ' done' : '') + '">' + esc(state) + '</span></button></li>';
   }
 
   function practice(w) {
-    return '<div class="newterms"><span class="label">Real practice, for free</span>' +
-      '<p class="small">These sites are run by other people. Check that they are still free before you sign up.</p><ul>' +
+    return '<div class="newterms"><span class="label">' + esc(t('hub.practiceTitle')) + '</span>' +
+      '<p class="small">' + esc(t('hub.practiceNote')) + '</p><ul dir="ltr">' +
       w.practice.map(p => '<li><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.name) + '</a>: ' + esc(p.what) + '</li>').join('') +
       '</ul></div>';
   }
@@ -31,37 +46,69 @@ CQ.hub = (() => {
     return n;
   }
 
-  /* Show one world in the right-hand panel: title, story, missions, new terms. */
+  /* The mission to play next in a world: a mission left half-way first, then the first open one not done yet. */
+  function nextIn(n) {
+    const list = P().missionsOf(n);
+    const r = st().resume;
+    const half = r && list.find(m => m.id === r.id && P().missionUnlocked(m.id));
+    if (half) return { m: half, resume: true };
+    const m = list.find(x => P().missionUnlocked(x.id) && !st().missions[x.id]);
+    return m ? { m, resume: false } : null;
+  }
+
+  function nextCard(n) {
+    const nx = nextIn(n);
+    if (!nx) return '<p class="next-card all-done">' + esc(t('hub.allDone')) + '</p>';
+    const m = nx.m;
+    const list = P().missionsOf(n);
+    const pos = list.indexOf(m) + 1;
+    return '<div class="next-card"><span class="label">' + esc(t('hub.nextUp')) + ' · ' + esc(m.boss ? t('m.bossMission') : t('m.mission', { n: pos, total: list.length })) + '</span>' +
+      '<h2 class="next-name" dir="auto">' + esc(m.title) + '</h2><div class="next-chips">' + chips(m) + '</div>' +
+      '<button type="button" class="btn primary big" data-mission="' + esc(m.id) + '">' + CQ.art.icon('play') +
+      '<span>' + esc(t(nx.resume ? 'hub.resume' : 'hub.start')) + '</span></button></div>';
+  }
+
+  /* First visit only: the four steps of the game, in plain words. */
+  const how = () => '<ol class="how">' + [1, 2, 3, 4].map(i => '<li><span class="how-n">' + i + '</span>' + esc(t('hub.how' + i)) + '</li>').join('') + '</ol>';
+
+  /* Show one world in the right-hand panel. */
   function world(n) {
     const w = P().world(n);
     const open = P().worldUnlocked(n);
     const list = P().missionsOf(n);
     const done = P().doneCount(n);
+    const pct = list.length ? Math.round(done / list.length * 100) : 0;
     const num = String(n).padStart(2, '0');
     CQ.map.select(n);
     CQ.desk.maximize('ops', false);
 
     let body;
     if (!open) {
-      body = '<p class="fail-tip"><b>LOCKED.</b> Pass the World ' + (n - 1) + ' boss mission to open this world.</p>' +
-        '<p class="muted small">' + list.length + ' missions are waiting here.</p>';
+      body = '<p class="fail-tip"><b>' + esc(t('hub.locked')) + '.</b> ' + esc(t('hub.lockedText', { prev: n - 1 })) + '</p>' +
+        '<p class="muted small">' + esc(t('hub.waiting', { n: list.length })) + '</p>';
     } else {
-      body = '<ul class="mission-list">' + list.map(missionRow).join('') + '</ul>';
-      if (CQ.state.get().bosses['w' + n] && w.practice) body += practice(w);
+      const nx = nextIn(n);
+      body = '<h3 class="wd-sub">' + esc(t('hub.list')) + '</h3>' +
+        '<ol class="mission-list path">' + list.map((m, i) => missionRow(m, i, nx && nx.m)).join('') + '</ol>';
+      if (st().bosses['w' + n] && w.practice) body += practice(w);
     }
-    const intro = n === 1 && !Object.keys(CQ.state.get().missions).length
-      ? 'You defend Halcyon Freight, a fictional shipping company. Each mission is a short [[simulation]]: a briefing, then you play. Earn [[xp|XP]] to rank up, and pass each world\'s boss mission to unlock the next node.'
-      : '';
+    const first = n === 1 && !Object.keys(st().missions).length;
+    const intro = first ? t('hub.intro') : '';
     const keys = intro ? CQ.glossary.keysIn(intro) : [];
-    const terms = keys.length ? '<div class="newterms"><span class="label"><span class="nt-ico">' + CQ.art.icon('book') + '</span>New terms</span><dl>' +
+    const terms = keys.length ? '<div class="newterms"><span class="label"><span class="nt-ico">' + CQ.art.icon('book') + '</span>' + esc(t('hub.newTerms')) + '</span><dl dir="ltr">' +
       keys.map(k => '<dt>' + esc(CQ.data.terms[k].term) + '</dt><dd>' + esc(CQ.data.terms[k].def) + '</dd>').join('') + '</dl></div>' : '';
+    const status = !open ? t('hub.locked') : st().bosses['w' + n] ? t('hub.secured') : t('hub.done', { done, total: list.length });
 
     const el = CQ.ui.show('<div class="wd">' +
-      '<div class="wd-head"><span class="wd-kicker">&raquo; WORLD ' + num + '</span>' +
-      '<span class="wd-count">' + (!open ? 'LOCKED' : st().bosses['w' + n] ? 'SECURED' : done + '/' + list.length + ' done') + '</span></div>' +
-      '<h1 class="wd-title">' + esc(w.name.toUpperCase()) + '</h1>' +
-      '<p class="wd-tag">' + esc(w.tagline) + '</p><hr class="wd-rule">' +
-      (intro ? '<p class="wd-intro">' + CQ.glossary.render(intro) + '</p>' : '') + terms + body + '</div>', 'WORLD ' + num);
+      '<div class="wd-head"><span class="wd-kicker">' + esc(t('hub.world', { n: num })) + '</span>' +
+      '<span class="wd-count">' + esc(status) + '</span></div>' +
+      '<h1 class="wd-title">' + esc(worldName(w)) + '</h1>' +
+      '<p class="wd-tag">' + esc(worldTag(w)) + '</p>' +
+      (open ? '<div class="wd-progress"><span class="meter" role="progressbar" aria-label="' + esc(t('hub.progress', { done, total: list.length })) +
+        '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></span>' +
+        '<span class="muted small">' + esc(t('hub.progress', { done, total: list.length })) + '</span></div>' + nextCard(n) : '') +
+      (first ? '<h3 class="wd-sub">' + esc(t('hub.howTitle')) + '</h3>' + how() + '<p class="wd-intro">' + CQ.glossary.render(intro) + '</p>' + terms : '') +
+      body + '</div>', t('hub.world', { n: num }));
     CQ.screens.mark('home');
     el.querySelectorAll('[data-mission]').forEach(b => b.addEventListener('click', () => CQ.mission.start(b.dataset.mission)));
   }
@@ -71,8 +118,9 @@ CQ.hub = (() => {
     CQ.ui.player();
     CQ.map.render();
     world(currentWorld());
-    if (CQ.desk.isMobile()) CQ.desk.open('map');
+    CQ.screens.remember('home');
+    if (CQ.desk.isMobile()) CQ.desk.open('ops');
   }
 
-  return { show, world, currentWorld, practice, missionRow };
+  return { show, world, currentWorld, practice, missionRow, chips, worldName, worldTag };
 })();

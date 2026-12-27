@@ -14,6 +14,8 @@ CQ.art = (() => {
     flask: '<path ' + line + ' d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/>',
     book: '<path ' + line + ' d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20"/>',
     gear: '<circle ' + line + ' cx="12" cy="12" r="3"/><path ' + line + ' d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/><circle ' + line + ' cx="12" cy="12" r="6.6"/>',
+    globe: '<circle ' + line + ' cx="12" cy="12" r="8.5"/><path ' + line + ' d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.3 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.3-3.4-8.5S9.7 5.9 12 3.5z"/>',
+    play: '<path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/>',
     clock: '<circle ' + line + ' cx="12" cy="12" r="8.5"/><path ' + line + ' d="M12 7v5l3.2 2"/>',
     bell: '<path ' + line + ' d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2H4.5zM10 20.5a2 2 0 0 0 4 0"/>',
     lock: '<rect x="5.5" y="10.5" width="13" height="10" rx="2" fill="currentColor"/><path ' + line + ' d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',

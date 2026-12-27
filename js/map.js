@@ -61,13 +61,15 @@ CQ.map = (() => {
       const st = stateOf(w.n);
       const list = CQ.progress.missionsOf(w.n);
       const done = CQ.progress.doneCount(w.n);
-      const meta = st === 'done' ? 'SECURED' : st === 'open' ? done + '/' + list.length + ' missions' : 'LOCKED';
-      const label = 'World ' + w.n + ': ' + w.name + '. ' + (st === 'done' ? 'Secured' : st === 'open' ? 'Open, ' + done + ' of ' + list.length + ' missions done' : 'Locked') + '. Show this world.';
+      const t = CQ.i18n.t;
+      const name = CQ.hub.worldName(w);
+      const meta = st === 'done' ? t('map.metaDone') : st === 'open' ? t('map.metaOpen', { done, total: list.length }) : t('map.metaLocked');
+      const label = t('map.aria', { n: w.n, name, state: st === 'done' ? t('map.metaDone') : st === 'open' ? t('map.stOpen', { done, total: list.length }) : t('map.metaLocked') });
       const top = st === 'locked' ? CQ.art.icon('lock') : st === 'done' ? CQ.art.icon('check') : CQ.art.world(w.n);
       return '<button type="button" class="node is-' + st + (w.n === selected ? ' is-selected' : '') + '" data-world="' + w.n + '"' +
         ' style="--x:' + POS[i][0] + '%;--y:' + POS[i][1] + '%" aria-label="' + esc(label) + '">' +
         '<span class="pedestal"><span class="beam"></span><span class="ped-top">' + top + '</span><span class="ped-base"></span></span>' +
-        '<span class="node-card"><span class="node-name">' + String(w.n).padStart(2, '0') + '. ' + esc(w.name) + '</span>' +
+        '<span class="node-card"><span class="node-name">' + String(w.n).padStart(2, '0') + '. ' + esc(name) + '</span>' +
         '<span class="node-meta">' + meta + '</span></span></button>';
     }).join('');
 
@@ -76,7 +78,7 @@ CQ.map = (() => {
     box.querySelectorAll('.node').forEach(b => b.addEventListener('click', () => CQ.hub.world(Number(b.dataset.world))));
 
     const secured = worlds.filter(w => stateOf(w.n) === 'done').length;
-    document.getElementById('map-count').innerHTML = '<span>' + secured + '/' + worlds.length + ' worlds secured</span>' +
+    document.getElementById('map-count').innerHTML = '<span>' + esc(CQ.i18n.t('map.secured', { n: secured, total: worlds.length })) + '</span>' +
       '<span class="mini-bar" aria-hidden="true"><span style="width:' + Math.round(secured / worlds.length * 100) + '%"></span></span>';
   }
 
