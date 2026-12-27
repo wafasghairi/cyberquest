@@ -15,18 +15,18 @@
 .mail-from { display: block; font-weight: 600; }
 .mail-subj { display: block; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
 
-.mail { background: #F4F6F5; color: #1B2420; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
-.mail-head { padding: 0.7rem 0.9rem; border-bottom: 1px solid #D5DDD9; background: #E9EEEB; }
+.mail { background: #F4F5F6; color: #1F2A2E; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.mail-head { padding: 0.7rem 0.9rem; border-bottom: 1px solid #D5DBDD; background: #E9EDEE; }
 .mail-head p { margin: 0.15rem 0; font-size: 0.92rem; word-break: break-word; }
-.mail-head .label { color: #5B6B63; min-width: 4.5rem; }
+.mail-head .label { color: #506B76; min-width: 4.5rem; }
 .mail-body { padding: 0.8rem 0.9rem 0.4rem; font-size: 0.95rem; }
 .mail-body p { margin: 0 0 0.7rem; }
 .mail-link {
   background: #1A5FD0; color: #fff; border: 0; border-radius: 6px;
   padding: 0.55rem 1rem; min-height: 44px; font-family: var(--sans); font-weight: 600; cursor: pointer;
 }
-.attach { display: inline-block; padding: 0.35rem 0.7rem; border: 1px solid #C3CEC8; border-radius: 6px; background: #fff; font-family: var(--mono); font-size: 0.85rem; }
-.link-status { margin: 0; padding: 0.4rem 0.9rem; background: #E9EEEB; color: #5B6B63; font-size: 0.8rem; border-top: 1px solid #D5DDD9; word-break: break-all; }
+.attach { display: inline-block; padding: 0.35rem 0.7rem; border: 1px solid #C3CBCE; border-radius: 6px; background: #fff; font-family: var(--mono); font-size: 0.85rem; }
+.link-status { margin: 0; padding: 0.4rem 0.9rem; background: #E9EDEE; color: #506B76; font-size: 0.8rem; border-top: 1px solid #D5DBDD; word-break: break-all; }
 .link-status.shown { color: #8A1C24; font-weight: 700; }
 
 /* Clue-picking phase */

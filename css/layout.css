@@ -16,7 +16,7 @@
   align-items: center;
   gap: 0.6rem 1.4rem;
   padding: 0.7rem 1.4rem;
-  background: linear-gradient(180deg, rgba(14, 22, 18, 0.96), rgba(8, 11, 10, 0.96));
+  background: linear-gradient(180deg, rgba(16, 26, 29, 0.96), rgba(10, 14, 15, 0.96));
   border-bottom: 1px solid var(--line);
   box-shadow: 0 1px 0 rgba(var(--green-rgb), 0.06), 0 8px 24px rgba(0, 0, 0, 0.35);
 }
@@ -49,7 +49,7 @@
   display: inline-block; flex-shrink: 0;
   width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
   box-shadow: 0 0 0 2px rgba(var(--green-rgb), 0.55), 0 0 18px rgba(var(--green-rgb), 0.3);
-  background: #0B1310;
+  background: #0C161A;
   transition: box-shadow 0.2s;
 }
 .avatar-svg { width: 100%; height: 100%; display: block; }
@@ -72,7 +72,7 @@
 
 .tb-rank { flex: 1; min-width: 200px; max-width: 330px; font-size: 0.92rem; }
 .tb-rank-row { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.xpbar { height: 9px; background: #1A2420; border-radius: 6px; overflow: hidden; margin-top: 0.45rem; }
+.xpbar { height: 9px; background: #1E2A2F; border-radius: 6px; overflow: hidden; margin-top: 0.45rem; }
 .xpbar > span {
   display: block; height: 100%; width: 0; border-radius: 6px;
   background: linear-gradient(90deg, var(--green-dim), var(--green));
@@ -91,7 +91,7 @@
 .sync:not([hidden]) + .clock { margin-left: 0.6rem; }
 .clock .ico { width: 1.15em; height: 1.15em; }
 .tb-actions { display: flex; gap: 0.6rem; }
-.tb-btn { min-height: 48px; padding: 0.5em 1.1em; font-family: var(--sans); font-size: 0.95rem; background: rgba(20, 28, 24, 0.9); border-color: #2A3832; }
+.tb-btn { min-height: 48px; padding: 0.5em 1.1em; font-family: var(--sans); font-size: 0.95rem; background: rgba(23, 33, 37, 0.9); border-color: #304147; }
 .tb-btn .ico { color: var(--green); }
 
 /* ---------- Main area: side menu + dashboard ---------- */
@@ -102,7 +102,7 @@
   display: flex; flex-direction: column; gap: 0.25rem;
   padding: 1.1rem 0 0;
   border-right: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(12, 18, 15, 0.92), rgba(8, 11, 10, 0.95));
+  background: linear-gradient(180deg, rgba(14, 21, 24, 0.92), rgba(10, 14, 15, 0.95));
   overflow: hidden;
 }
 .side-btn {
@@ -224,6 +224,6 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.75); }
   .side-btn { flex: 0 0 auto; min-height: 44px; padding: 0.3rem 0.7rem; gap: 0.45rem; border-radius: 8px; font-size: 0.85rem; }
   .side-btn span { display: inline; }
   .side-btn.is-on::before { top: auto; left: 8px; right: 8px; width: auto; height: 3px; }
-  .dock { display: flex; gap: 0.4rem; position: sticky; bottom: 0; z-index: 30; padding: 0.4rem 8px calc(0.4rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(8, 11, 10, 0.95); }
+  .dock { display: flex; gap: 0.4rem; position: sticky; bottom: 0; z-index: 30; padding: 0.4rem 8px calc(0.4rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(10, 14, 15, 0.95); }
   .toasts { bottom: 4.5rem; }
 }

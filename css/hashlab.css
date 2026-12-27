@@ -4,7 +4,7 @@
 .hash-row { display: grid; gap: 0.2rem; margin: 0.5rem 0 0; }
 .hash-out {
   display: block; padding: 0.5rem 0.7rem;
-  background: #050807; border: 1px solid var(--line); border-radius: 6px;
+  background: #060A0C; border: 1px solid var(--line); border-radius: 6px;
   font-family: var(--mono); font-size: 0.82rem; color: var(--green);
   word-break: break-all; letter-spacing: 0.02em;
 }

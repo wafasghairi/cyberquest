@@ -44,59 +44,59 @@ CQ.art = (() => {
   /* Player avatars: simple original drawings in the game colours. */
   const AVATAR = {
     operator: { name: 'Operator', vb: '13 9 74 74', body:
-      '<defs><radialGradient id="av-bg-op" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#173326"/><stop offset="1" stop-color="#070B09"/></radialGradient></defs>' +
+      '<defs><radialGradient id="av-bg-op" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#193642"/><stop offset="1" stop-color="#080D0F"/></radialGradient></defs>' +
       '<rect x="0" y="0" width="100" height="100" fill="url(#av-bg-op)"/>' +
-      '<path d="M20 100c2-18 14-28 30-28s28 10 30 28z" fill="#1B2A23"/>' +
+      '<path d="M20 100c2-18 14-28 30-28s28 10 30 28z" fill="#1E3037"/>' +
       '<path d="M41 66h18v10c-3 3-15 3-18 0z" fill="#C99B83"/>' +
       '<ellipse cx="50" cy="46" rx="17" ry="20" fill="#E2B49A"/>' +
-      '<path d="M31 47c-2-20 8-31 20-31 13 0 22 10 19 31-2-9-6-14-10-16-6 5-17 7-25 6-2 3-3 6-4 10z" fill="#131A17"/>' +
-      '<path d="M30 44c0 16 2 30 6 38l-6-1c-4-12-4-26 0-37z M70 44c0 16-2 30-6 38l6-1c4-12 4-26 0-37z" fill="#131A17"/>' +
-      '<ellipse cx="43" cy="49" rx="2.6" ry="3.2" fill="#0B1310"/><ellipse cx="57" cy="49" rx="2.6" ry="3.2" fill="#0B1310"/>' +
-      '<circle cx="43.8" cy="48" r=".9" fill="#39FF88"/><circle cx="57.8" cy="48" r=".9" fill="#39FF88"/>' +
+      '<path d="M31 47c-2-20 8-31 20-31 13 0 22 10 19 31-2-9-6-14-10-16-6 5-17 7-25 6-2 3-3 6-4 10z" fill="#161F22"/>' +
+      '<path d="M30 44c0 16 2 30 6 38l-6-1c-4-12-4-26 0-37z M70 44c0 16-2 30-6 38l6-1c4-12 4-26 0-37z" fill="#161F22"/>' +
+      '<ellipse cx="43" cy="49" rx="2.6" ry="3.2" fill="#0C161A"/><ellipse cx="57" cy="49" rx="2.6" ry="3.2" fill="#0C161A"/>' +
+      '<circle cx="43.8" cy="48" r=".9" fill="#45D9A7"/><circle cx="57.8" cy="48" r=".9" fill="#45D9A7"/>' +
       '<path d="M46 58c2.5 1.6 5.5 1.6 8 0" stroke="#9B6B57" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
-      '<path d="M29 46a21 23 0 0 1 42 0" fill="none" stroke="#0D1512" stroke-width="4"/>' +
-      '<rect x="24" y="41" width="9" height="16" rx="4" fill="#0D1512" stroke="#39FF88" stroke-width="1.5"/>' +
-      '<rect x="67" y="41" width="9" height="16" rx="4" fill="#0D1512" stroke="#39FF88" stroke-width="1.5"/>' +
-      '<path d="M28.5 57c0 7 6 10 12 10" fill="none" stroke="#0D1512" stroke-width="2.2"/><circle cx="41" cy="67" r="2" fill="#39FF88"/>' },
+      '<path d="M29 46a21 23 0 0 1 42 0" fill="none" stroke="#0F181C" stroke-width="4"/>' +
+      '<rect x="24" y="41" width="9" height="16" rx="4" fill="#0F181C" stroke="#45D9A7" stroke-width="1.5"/>' +
+      '<rect x="67" y="41" width="9" height="16" rx="4" fill="#0F181C" stroke="#45D9A7" stroke-width="1.5"/>' +
+      '<path d="M28.5 57c0 7 6 10 12 10" fill="none" stroke="#0F181C" stroke-width="2.2"/><circle cx="41" cy="67" r="2" fill="#45D9A7"/>' },
     ghost: { name: 'Ghost', body:
-      '<defs><radialGradient id="av-bg-gh" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#143024"/><stop offset="1" stop-color="#060908"/></radialGradient></defs>' +
+      '<defs><radialGradient id="av-bg-gh" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#17323D"/><stop offset="1" stop-color="#070B0D"/></radialGradient></defs>' +
       '<circle cx="50" cy="50" r="50" fill="url(#av-bg-gh)"/>' +
-      '<path d="M50 14c-19 0-29 17-29 36 0 14-6 24-11 34 10 9 24 16 40 16s30-7 40-16c-5-10-11-20-11-34 0-19-10-36-29-36z" fill="#121A16"/>' +
-      '<path d="M50 24c-12 0-19 12-19 26 0 9 4 19 19 21 15-2 19-12 19-21 0-14-7-26-19-26z" fill="#050807"/>' +
-      '<path d="M38 49h9M53 49h9" stroke="#39FF88" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M50 14c-19 0-29 17-29 36" fill="none" stroke="#39FF88" stroke-opacity=".35" stroke-width="1.2"/>' },
+      '<path d="M50 14c-19 0-29 17-29 36 0 14-6 24-11 34 10 9 24 16 40 16s30-7 40-16c-5-10-11-20-11-34 0-19-10-36-29-36z" fill="#151E22"/>' +
+      '<path d="M50 24c-12 0-19 12-19 26 0 9 4 19 19 21 15-2 19-12 19-21 0-14-7-26-19-26z" fill="#060A0C"/>' +
+      '<path d="M38 49h9M53 49h9" stroke="#45D9A7" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M50 14c-19 0-29 17-29 36" fill="none" stroke="#45D9A7" stroke-opacity=".35" stroke-width="1.2"/>' },
     droid: { name: 'Droid', body:
-      '<defs><radialGradient id="av-bg-dr" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#16302A"/><stop offset="1" stop-color="#070B09"/></radialGradient></defs>' +
+      '<defs><radialGradient id="av-bg-dr" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#18333E"/><stop offset="1" stop-color="#080D0F"/></radialGradient></defs>' +
       '<circle cx="50" cy="50" r="50" fill="url(#av-bg-dr)"/>' +
-      '<path d="M50 12v9" stroke="#9DB0A5" stroke-width="2.5"/><circle cx="50" cy="11" r="3.5" fill="#39FF88"/>' +
-      '<rect x="24" y="21" width="52" height="44" rx="12" fill="#1C2924" stroke="#2E4239" stroke-width="2"/>' +
-      '<rect x="31" y="33" width="38" height="16" rx="8" fill="#050807"/>' +
-      '<circle cx="41" cy="41" r="4" fill="#39FF88"/><circle cx="59" cy="41" r="4" fill="#39FF88"/>' +
-      '<path d="M40 56h20" stroke="#39FF88" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="3 3"/>' +
-      '<path d="M22 100c2-17 13-28 28-28s26 11 28 28z" fill="#1C2924"/><rect x="43" y="65" width="14" height="9" fill="#2E4239"/>' },
+      '<path d="M50 12v9" stroke="#96AEB7" stroke-width="2.5"/><circle cx="50" cy="11" r="3.5" fill="#45D9A7"/>' +
+      '<rect x="24" y="21" width="52" height="44" rx="12" fill="#202F35" stroke="#2A3E46" stroke-width="2"/>' +
+      '<rect x="31" y="33" width="38" height="16" rx="8" fill="#060A0C"/>' +
+      '<circle cx="41" cy="41" r="4" fill="#45D9A7"/><circle cx="59" cy="41" r="4" fill="#45D9A7"/>' +
+      '<path d="M40 56h20" stroke="#45D9A7" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="3 3"/>' +
+      '<path d="M22 100c2-17 13-28 28-28s26 11 28 28z" fill="#202F35"/><rect x="43" y="65" width="14" height="9" fill="#2A3E46"/>' },
     owl: { name: 'Night Owl', body:
-      '<defs><radialGradient id="av-bg-ow" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#1A2F27"/><stop offset="1" stop-color="#070B09"/></radialGradient></defs>' +
+      '<defs><radialGradient id="av-bg-ow" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#1B343E"/><stop offset="1" stop-color="#080D0F"/></radialGradient></defs>' +
       '<circle cx="50" cy="50" r="50" fill="url(#av-bg-ow)"/>' +
-      '<path d="M24 22l10 12M76 22 66 34" stroke="#2E4239" stroke-width="6" stroke-linecap="round"/>' +
-      '<ellipse cx="50" cy="60" rx="28" ry="32" fill="#22322B"/>' +
-      '<ellipse cx="50" cy="68" rx="16" ry="20" fill="#2E4239"/>' +
-      '<circle cx="38" cy="46" r="11" fill="#0A100D" stroke="#39FF88" stroke-width="2"/><circle cx="62" cy="46" r="11" fill="#0A100D" stroke="#39FF88" stroke-width="2"/>' +
-      '<circle cx="38" cy="46" r="4.5" fill="#39FF88"/><circle cx="62" cy="46" r="4.5" fill="#39FF88"/>' +
+      '<path d="M24 22l10 12M76 22 66 34" stroke="#2A3E46" stroke-width="6" stroke-linecap="round"/>' +
+      '<ellipse cx="50" cy="60" rx="28" ry="32" fill="#263941"/>' +
+      '<ellipse cx="50" cy="68" rx="16" ry="20" fill="#2A3E46"/>' +
+      '<circle cx="38" cy="46" r="11" fill="#0B1316" stroke="#45D9A7" stroke-width="2"/><circle cx="62" cy="46" r="11" fill="#0B1316" stroke="#45D9A7" stroke-width="2"/>' +
+      '<circle cx="38" cy="46" r="4.5" fill="#45D9A7"/><circle cx="62" cy="46" r="4.5" fill="#45D9A7"/>' +
       '<path d="M46 56l4 6 4-6z" fill="#F5C451"/>' }
   };
 
   /* The hooded figure at the bottom of the side menu. */
   const FIGURE = '<svg class="side-figure" viewBox="0 0 160 200" aria-hidden="true" focusable="false">' +
-    '<defs><linearGradient id="fig-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A4337"/><stop offset=".55" stop-color="#15241D"/><stop offset="1" stop-color="#0A110E"/></linearGradient>' +
-    '<radialGradient id="fig-glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="rgba(57,255,136,.25)"/><stop offset="1" stop-color="rgba(57,255,136,0)"/></radialGradient></defs>' +
+    '<defs><linearGradient id="fig-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#263E47"/><stop offset=".55" stop-color="#172930"/><stop offset="1" stop-color="#0B1417"/></linearGradient>' +
+    '<radialGradient id="fig-glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="rgba(69,217,167,.25)"/><stop offset="1" stop-color="rgba(69,217,167,0)"/></radialGradient></defs>' +
     '<circle cx="80" cy="110" r="80" fill="url(#fig-glow)"/>' +
     '<path d="M80 30c-24 0-38 22-38 48 0 14-6 24-14 34-10 12-20 30-22 58h148c-2-28-12-46-22-58-8-10-14-20-14-34 0-26-14-48-38-48z" fill="url(#fig-fade)"/>' +
-    '<path d="M80 46c-15 0-24 15-24 32 0 12 6 24 24 27 18-3 24-15 24-27 0-17-9-32-24-32z" fill="#030605"/>' +
-    '<path d="M80 30c-24 0-38 22-38 48 0 14-6 24-14 34M80 30c24 0 38 22 38 48 0 14 6 24 14 34" fill="none" stroke="#39FF88" stroke-opacity=".6" stroke-width="1.4"/>' +
-    '<path d="M68 82h8M84 82h8" stroke="#39FF88" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>' +
-    '<path d="M38 170 64 150h32l26 20" fill="none" stroke="#39FF88" stroke-opacity=".25"/>' +
-    '<rect x="50" y="150" width="60" height="30" rx="3" fill="#0B1310" stroke="#39FF88" stroke-opacity=".5"/>' +
-    '<path d="M57 158h20M57 164h30M57 170h14" stroke="#39FF88" stroke-opacity=".7" stroke-width="2"/>' +
+    '<path d="M80 46c-15 0-24 15-24 32 0 12 6 24 24 27 18-3 24-15 24-27 0-17-9-32-24-32z" fill="#040809"/>' +
+    '<path d="M80 30c-24 0-38 22-38 48 0 14-6 24-14 34M80 30c24 0 38 22 38 48 0 14 6 24 14 34" fill="none" stroke="#45D9A7" stroke-opacity=".6" stroke-width="1.4"/>' +
+    '<path d="M68 82h8M84 82h8" stroke="#45D9A7" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>' +
+    '<path d="M38 170 64 150h32l26 20" fill="none" stroke="#45D9A7" stroke-opacity=".25"/>' +
+    '<rect x="50" y="150" width="60" height="30" rx="3" fill="#0C161A" stroke="#45D9A7" stroke-opacity=".5"/>' +
+    '<path d="M57 158h20M57 164h30M57 170h14" stroke="#45D9A7" stroke-opacity=".7" stroke-width="2"/>' +
     '</svg>';
 
   const icon = name => svg(ICONS[name] || '');

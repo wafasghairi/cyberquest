@@ -22,7 +22,7 @@
 .lang-pick {
   display: inline-flex; align-items: center; gap: 0.4rem;
   min-height: 44px; padding: 0 0.3rem 0 0.7rem;
-  border: 1px solid #2A3832; border-radius: var(--radius); background: rgba(20, 28, 24, 0.9);
+  border: 1px solid #304147; border-radius: var(--radius); background: rgba(23, 33, 37, 0.9);
   color: var(--text); cursor: pointer;
 }
 .lang-pick:focus-within { border-color: var(--green); }
@@ -115,7 +115,7 @@
 .step-foot.sticky {
   position: sticky; bottom: -1.1rem; z-index: 5;
   margin: 1.2rem -1.1rem -1rem; padding: 0.8rem 1.1rem;
-  background: linear-gradient(180deg, rgba(10, 15, 13, 0.85), rgba(10, 15, 13, 0.98));
+  background: linear-gradient(180deg, rgba(12, 18, 20, 0.85), rgba(12, 18, 20, 0.98));
   border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius);
   backdrop-filter: blur(4px);
 }

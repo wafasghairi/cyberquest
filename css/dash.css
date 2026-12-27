@@ -6,10 +6,10 @@
 .wd-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .wd-kicker { font-family: var(--mono); font-weight: 700; color: var(--green); letter-spacing: 0.08em; font-size: 0.95rem; }
 .wd-count { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
-.wd-title { font-size: 1.65rem; letter-spacing: 0.06em; margin: 0.35rem 0 0.7rem; color: #F2F7F3; }
-.wd-tag { color: #C9D6CE; font-size: 1.02rem; }
+.wd-title { font-size: 1.65rem; letter-spacing: 0.06em; margin: 0.35rem 0 0.7rem; color: #F2F6F7; }
+.wd-tag { color: #C9D2D6; font-size: 1.02rem; }
 .wd-rule { border: 0; height: 2px; width: 46px; margin: 1.1rem 0; background: var(--green); box-shadow: 0 0 8px var(--green); }
-.wd-intro { font-size: 1.02rem; color: #DCE6E0; }
+.wd-intro { font-size: 1.02rem; color: #DCE3E6; }
 .wd .mission-list { margin-top: 0.4rem; }
 
 /* New terms box, green like the rest of the dashboard */
@@ -31,13 +31,13 @@
 .chip { display: inline-block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em; padding: 0.05em 0.5em; border: 1px solid var(--green-dim); border-radius: 999px; color: var(--green); }
 
 .skill-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0.8rem; }
-.skill { display: flex; gap: 0.9rem; align-items: center; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(23, 32, 28, 0.6); }
+.skill { display: flex; gap: 0.9rem; align-items: center; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(27, 37, 42, 0.6); }
 .skill.is-locked { opacity: 0.55; }
 .skill-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; background: rgba(var(--green-rgb), 0.1); color: var(--green); flex-shrink: 0; }
 .skill-ico .ico { width: 26px; height: 26px; }
 .skill-body { display: grid; gap: 0.35rem; flex: 1; min-width: 0; }
 .skill-name { font-weight: 600; }
-.meter { display: block; height: 8px; border-radius: 5px; background: #1A2420; overflow: hidden; }
+.meter { display: block; height: 8px; border-radius: 5px; background: #1E2A2F; overflow: hidden; }
 .meter span { display: block; height: 100%; background: linear-gradient(90deg, var(--green-dim), var(--green)); box-shadow: 0 0 8px rgba(var(--green-rgb), 0.7); }
 
 .ladder { list-style: none; padding: 0; margin: 0.6rem 0 1.4rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -62,7 +62,7 @@
 .auth {
   width: min(420px, 100%); margin: 1.2rem 0;
   padding: 1.3rem 1.4rem; border: 1px solid var(--green-dim); border-radius: 12px;
-  background: rgba(12, 18, 15, 0.95); box-shadow: 0 0 40px rgba(var(--green-rgb), 0.15);
+  background: rgba(14, 21, 24, 0.95); box-shadow: 0 0 40px rgba(var(--green-rgb), 0.15);
   font-family: var(--sans);
 }
 .auth h2 { color: var(--green); letter-spacing: 0.12em; }

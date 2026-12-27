@@ -1,15 +1,15 @@
 /* CyberQuest: colours, fonts, buttons, basic elements */
 :root {
-  --bg: #080B0A;
-  --panel: #111815;
-  --panel-2: #17201C;
-  --line: #22312A;
-  --green: #39FF88;
-  --green-rgb: 57, 255, 136;
-  --green-dim: #1E8F52;
-  --green-ink: #04140B;
-  --text: #E7F0EA;
-  --muted: #9DB0A5;
+  --bg: #0A0E0F;
+  --panel: #141C20;
+  --panel-2: #1B252A;
+  --line: #26383F;
+  --green: #45D9A7;
+  --green-rgb: 69, 217, 167;
+  --green-dim: #317C63;
+  --green-ink: #081216;
+  --text: #E7EDF0;
+  --muted: #96AEB7;
   --amber: #F5C451;
   --red: #F15B64;
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
@@ -71,7 +71,7 @@ input, select { font: inherit; }
 .btn.primary { background: var(--green); color: var(--green-ink); border-color: var(--green); font-weight: 700; }
 .btn.primary:hover:not(:disabled) { box-shadow: 0 0 20px rgba(var(--green-rgb), 0.55); }
 .btn.ghost { background: transparent; }
-.btn.danger { border-color: #5a2a30; color: var(--red); background: transparent; }
+.btn.danger { border-color: #5A2A30; color: var(--red); background: transparent; }
 .btn.danger:hover:not(:disabled) { border-color: var(--red); box-shadow: 0 0 14px rgba(241, 91, 100, 0.3); }
 
 .row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0.8rem 0; }

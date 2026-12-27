@@ -35,8 +35,8 @@ CQ.map = (() => {
     for (let i = 1; i <= 5; i++) grid += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + (r * i / 5.2) + '" ry="' + r + '" class="grid"/>';
     for (let i = 1; i <= 5; i++) grid += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r - i * 70) + '" class="grid"/>';
     globe = '<svg class="globe" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">' +
-      '<defs><radialGradient id="globe-fill" cx=".5" cy=".15" r=".9"><stop offset="0" stop-color="#0E2A22"/><stop offset=".6" stop-color="#081613"/><stop offset="1" stop-color="#050B09"/></radialGradient>' +
-      '<radialGradient id="globe-haze" cx=".5" cy="1" r=".75"><stop offset=".72" stop-color="rgba(57,255,136,0)"/><stop offset=".8" stop-color="rgba(57,255,136,.18)"/><stop offset=".86" stop-color="rgba(57,255,136,0)"/></radialGradient>' +
+      '<defs><radialGradient id="globe-fill" cx=".5" cy=".15" r=".9"><stop offset="0" stop-color="#132932"/><stop offset=".6" stop-color="#0A171C"/><stop offset="1" stop-color="#060D0F"/></radialGradient>' +
+      '<radialGradient id="globe-haze" cx=".5" cy="1" r=".75"><stop offset=".72" stop-color="rgba(69,217,167,0)"/><stop offset=".8" stop-color="rgba(69,217,167,.18)"/><stop offset=".86" stop-color="rgba(69,217,167,0)"/></radialGradient>' +
       '<clipPath id="globe-clip"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/></clipPath></defs>' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 60) + '" fill="url(#globe-haze)"/>' +
       '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="url(#globe-fill)"/>' +

@@ -3,7 +3,7 @@ CQ.rain = (() => {
   const CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF<>{}/$#';
   const SIZE = 16;
   const FRAME_MS = 70; // about 14 frames per second: smooth enough, light on phones
-  let canvas, ctx, drops = [], raf = 0, last = 0, color = '#39FF88', step = 1;
+  let canvas, ctx, drops = [], raf = 0, last = 0, color = '#45D9A7', step = 1;
 
   function resize() {
     canvas.width = window.innerWidth;
@@ -11,14 +11,14 @@ CQ.rain = (() => {
     step = window.innerWidth < 600 ? 2 : 1; // fewer columns on phones
     const cols = Math.ceil(canvas.width / SIZE);
     drops = Array.from({ length: cols }, () => Math.floor(Math.random() * -60));
-    color = getComputedStyle(document.body).getPropertyValue('--green').trim() || '#39FF88';
+    color = getComputedStyle(document.body).getPropertyValue('--green').trim() || '#45D9A7';
   }
 
   function frame(t) {
     raf = requestAnimationFrame(frame);
     if (t - last < FRAME_MS) return;
     last = t;
-    ctx.fillStyle = 'rgba(8, 11, 10, 0.2)';
+    ctx.fillStyle = 'rgba(10, 14, 15, 0.2)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = color;
     ctx.font = SIZE + 'px "JetBrains Mono", monospace';
