@@ -56,4 +56,5 @@
   ready = true;
   CQ.term.greet();
   if (CQ.state.get().codename) CQ.feed.game(CQ.i18n.t('feed.signedIn', { who: CQ.state.get().codename }));
+  if (CQ.cloud.user()) CQ.boot.resume();
 })();

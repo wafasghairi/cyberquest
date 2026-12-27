@@ -36,6 +36,7 @@
 .topbar .lang-pick { margin-inline-start: auto; }
 .sync { margin-left: 0; margin-inline-start: auto; }
 .sync:not([hidden]) + .lang-pick { margin-inline-start: 0.6rem; }
+.auth-why { margin: 0 0 0.9rem; color: var(--text); font-weight: 600; }
 .tb-signin { margin-inline-start: auto; }
 .tb-signin:not([hidden]) ~ .lang-pick { margin-inline-start: 0.6rem; }
 .boot-lang { position: fixed; top: 14px; inset-inline-end: 14px; z-index: 5; }

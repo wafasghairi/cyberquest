@@ -12,14 +12,35 @@ CQ.boot = (() => {
   ];
   const SHORT = ['Resuming session ........ OK', 'Verifying credentials ... OK'];
 
-  /* The sign-in panel on its own, opened from the top bar by a visitor who decided to join. */
-  async function signIn() {
+  const WANTED = 'cyberquest.wanted'; // the mission a visitor asked for, started once they are signed in
+
+  /* The sign-in panel on its own, opened by a visitor who decided to join: from the top bar, or by
+     starting a mission. */
+  async function signIn(mission) {
+    const why = document.getElementById('auth-why');
+    why.hidden = !mission;
+    try { if (mission) sessionStorage.setItem(WANTED, mission); else sessionStorage.removeItem(WANTED); } catch (e) { /* storage blocked */ }
     const root = document.getElementById('boot');
     root.querySelectorAll('.boot-lines, .granted, .boot-name, .boot-greet, .boot-skip').forEach(el => { el.hidden = true; });
     root.classList.remove('out');
     root.hidden = false;
-    if (await CQ.cloud.gate() === 'signed-in') location.reload(); // start again, now with the online save
-    else root.hidden = true;
+    const how = await CQ.cloud.gate();
+    if (how === 'signed-in') { location.reload(); return; } // start again, now with the online save
+    root.hidden = true;
+    if (how === 'offline') resume(); else wanted(); // the account service is down: let them play; otherwise forget
+  }
+
+  /* The mission asked for before signing in, if any. It is forgotten once read. */
+  function wanted() {
+    try {
+      const id = sessionStorage.getItem(WANTED);
+      sessionStorage.removeItem(WANTED);
+      return id;
+    } catch (e) { return null; }
+  }
+  function resume() {
+    const id = wanted();
+    if (id) CQ.mission.start(id);
   }
 
   function run() {
@@ -112,5 +133,5 @@ CQ.boot = (() => {
     });
   }
 
-  return { run, signIn };
+  return { run, signIn, resume };
 })();

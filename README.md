@@ -6,7 +6,7 @@ You are an agent on the security team of **Halcyon Freight**, a fictional shippi
 > Every company, person, file, email, alert and machine in this game is a **simulation**.
 > Nothing in it connects to or attacks a real system.
 
-**Play online:** https://cyberquest-gamma.vercel.app (or https://wafasghairi.github.io/cyberquest/)
+**Play online:** https://cyberquest-gamma.vercel.app (or https://wafasghairi.github.io/cyberquest/) Anyone can look around; starting a mission needs a free account.
 
 **Open source:** the code is on https://github.com/wafasghairi/cyberquest under the [MIT license](LICENSE).
 

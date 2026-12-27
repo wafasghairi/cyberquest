@@ -29,6 +29,8 @@ CQ.mission = (() => {
   function start(id) {
     const m = CQ.missions[id];
     if (!m || !CQ.progress.missionUnlocked(id)) { CQ.hub.show(); return false; }
+    // Visitors may look around; playing a mission and earning XP needs an account.
+    if (CQ.cloud.configured() && !CQ.cloud.user() && !CQ.cloud.offline()) { CQ.boot.signIn(id); return false; }
     run = { m, i: -1, scores: [], hints: 0, stepHints: 0, stepOver: false };
     CQ.map.select(m.world);
     CQ.desk.maximize('ops', true);
