@@ -3,12 +3,11 @@
    The file has one line per text: "<number>|<translation>", numbers from `node tools/mission-texts.js 1`,
    plus glossary lines "t:<key>|<term>|<definition>". Lines left out stay in English. */
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
-globalThis.CQ = { data: {}, missions: {}, games: {}, lang: {}, addMission(m) { CQ.missions[m.id] = m; } };
-require(path.join(root, 'data/worlds.js'));
+require(path.join(root, 'tests/load.js')); // all data and lab machines, as index.html loads them
+CQ.lang = {};
 require(path.join(root, 'js/mission-i18n.js'));
 const [n, lang, file] = [Number(process.argv[2]), process.argv[3], process.argv[4]];
 const w = CQ.data.worlds.find(x => x.n === n);
-w.missions.forEach(m => require(path.join(root, 'data/missions', m.file)));
 const list = CQ.missionI18n.texts(w.missions.map(m => CQ.missions[m.id]));
 const dict = {};
 const bad = [];

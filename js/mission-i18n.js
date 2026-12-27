@@ -12,7 +12,9 @@ CQ.addMissionText = (lang, ids, dict) => {
 };
 CQ.missionI18n = (() => {
   const SKIP = ['id', 'type', 'code', 'bin', 'kind', 'verdict', 'clues', 'lang', 'answer', 'accept', 'secret', 'account',
-    'wordlist', 'texts', 'lines', 'source', 'filters', 'addr', 'url', 'attachment', 'target', 'file', 'world', 'guide', 'level', 'from:briefing'];
+    'wordlist', 'texts', 'lines', 'source', 'filters', 'addr', 'url', 'attachment', 'target', 'file', 'world', 'guide', 'level', 'from:briefing',
+    /* lab, code and SIEM steps: machines, programs, events and checked values */
+    'hosts', 'scope', 'start', 'solve', 'answers', 'reply', 'award', 'dns', 'probe', 'trust', 'tests', 'solution', 'files', 'setup', 'hidden', 'events', 'fields', 'needParts'];
   /* clueWhy keys name a part of an email ('attachment'), their values are explanations. */
   const skip = (key, parent) => parent === 'clueWhy' || (key === 'lines' && parent === 'briefing') ? false : SKIP.includes(key) || (key === 'table') || (key === 'from' && parent === 'briefing') || (key === 'name' && parent === 'from');
 
