@@ -1,0 +1,21 @@
+/* The "How a message travels" picture */
+.journey { margin: 1.4rem 0; }
+.jr-board { border: 1px solid var(--line); border-radius: 10px; background: rgba(23, 32, 28, 0.6); padding: 0.6rem 0.4rem; }
+.jr-scene { display: block; width: 100%; height: auto; margin-top: 0.3rem; }
+.jr-scene g { fill: rgba(var(--green-rgb), 0.04); stroke: var(--muted); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.2s; }
+.jr-scene g.on { stroke: var(--green); fill: rgba(var(--green-rgb), 0.16); }
+.jr-scene .thin { stroke-width: 2; }
+.jr-scene .wave { fill: none; stroke-width: 2; opacity: 0.7; }
+body:not(.no-motion) .jr-scene .wave { animation: jr-wave 1.8s ease-in-out infinite; }
+@keyframes jr-wave { 50% { opacity: 0.15; } }
+.jr-wire { fill: none; stroke: var(--green-dim); stroke-width: 2; stroke-dasharray: 6 6; }
+.jr-dot { fill: var(--panel); stroke: var(--green-dim); stroke-width: 2; }
+.jr-packet { fill: var(--green); }
+.jr-stops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.25rem; }
+.jr-stops button { display: grid; justify-items: center; align-content: start; gap: 0.15rem; min-height: 44px; padding: 0.35rem 0.1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); cursor: pointer; font-size: 0.74rem; overflow-wrap: anywhere; }
+.jr-stops b { font-family: var(--mono); color: var(--green); }
+.jr-stops button[aria-selected="true"] { border-color: var(--green); background: rgba(var(--green-rgb), 0.12); }
+.jr-info { margin-top: 0.7rem; }
+.jr-info p { margin: 0 0 0.6rem; }
+.jr-info b { display: block; font-family: var(--mono); font-size: 0.8rem; color: var(--green); }
+.jr-info .jr-risk b { color: var(--amber); }

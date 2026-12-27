@@ -107,9 +107,11 @@ CQ.hub = (() => {
       (open ? '<div class="wd-progress"><span class="meter" role="progressbar" aria-label="' + esc(t('hub.progress', { done, total: list.length })) +
         '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></span>' +
         '<span class="muted small">' + esc(t('hub.progress', { done, total: list.length })) + '</span></div>' + nextCard(n) : '') +
+      (n <= 2 ? CQ.journey.html() : '') +
       (first ? '<h3 class="wd-sub">' + esc(t('hub.howTitle')) + '</h3>' + how() + '<p class="wd-intro">' + CQ.glossary.render(intro) + '</p>' + terms : '') +
       body + '</div>', t('hub.world', { n: num }));
     CQ.screens.mark('home');
+    CQ.journey.mount(el);
     el.querySelectorAll('[data-mission]').forEach(b => b.addEventListener('click', () => CQ.mission.start(b.dataset.mission)));
   }
 
