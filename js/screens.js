@@ -96,11 +96,11 @@ CQ.screens = (() => {
     const ladder = '<ol class="ladder">' + CQ.data.ranks.map((k, i) => '<li class="' + (i < r.index ? 'past' : i === r.index ? 'now' : '') + '">' +
       '<span class="ladder-name">' + esc(rankName(k)) + '</span><span class="muted small">' + k.xp + ' XP</span></li>').join('') + '</ol>';
     const got = CQ.data.badges.filter(b => s.badges.includes(b.id)).length;
-    const badges = '<ul class="badge-list" dir="ltr">' + CQ.data.badges.map(b => {
+    const badges = '<ul class="badge-list">' + CQ.data.badges.map(b => {
       const on = s.badges.includes(b.id);
       return '<li class="badge-item' + (on ? ' earned' : '') + '"><span class="badge-icon" aria-hidden="true">' + esc(b.icon) + '</span>' +
-        '<span><span class="badge-name">' + esc(b.name) + (on ? '' : ' <span class="muted small">' + esc(t('s.lockedBadge')) + '</span>') + '</span>' +
-        '<span class="muted small">' + esc(b.desc) + '</span></span></li>';
+        '<span><span class="badge-name">' + esc(CQ.missionI18n.tx(b.name)) + (on ? '' : ' <span class="muted small">' + esc(t('s.lockedBadge')) + '</span>') + '</span>' +
+        '<span class="muted small">' + esc(CQ.missionI18n.tx(b.desc)) + '</span></span></li>';
     }).join('') + '</ul>';
     wide('<h1>' + esc(t('s.achievements')) + '</h1><h2>' + esc(t('s.rank')) + '</h2><p class="muted">' + t('s.rankText', { r: esc(rankName(r.current)), xp: s.xp }) +
       ' ' + esc(r.next ? t('s.rankNext', { left: r.next.xp - s.xp, r: rankName(r.next) }) : t('s.rankTop')) + '</p>' + ladder +

@@ -2,6 +2,7 @@
 CQ.guide = (() => {
   const esc = s => CQ.ui.esc(s);
   const t = (k, v) => CQ.i18n.t(k, v);
+  const tx = s => CQ.missionI18n.tx(s);
   const g = () => CQ.glossary;
   const ticks = () => CQ.state.get().setup;
   const find = id => CQ.data.guides.find(x => x.id === id);
@@ -11,10 +12,10 @@ CQ.guide = (() => {
     CQ.desk.maximize('ops', true);
     const el = CQ.ui.show('<span class="label">' + esc(t('g.outside')) + '</span><h1>' + esc(t('g.title')) + '</h1>' +
       '<p>' + t('g.intro') + '</p>' +
-      '<ul class="mission-list" dir="ltr" lang="en">' + CQ.data.guides.map((x, i) => {
+      '<ul class="mission-list">' + CQ.data.guides.map((x, i) => {
         const n = doneOf(x), all = x.steps.length;
         return '<li><button type="button" class="mission-btn" data-guide="' + esc(x.id) + '"><span class="mission-code">' + (i + 1) + '</span>' +
-          '<span><span class="mission-name">' + esc(x.title) + '</span><span class="mission-meta">' + esc(x.time + ' · ' + x.install) + '</span><span class="mission-meta">' + esc(x.when) + '</span></span>' +
+          '<span><span class="mission-name">' + esc(tx(x.title)) + '</span><span class="mission-meta">' + esc(tx(x.time) + ' · ' + tx(x.install)) + '</span><span class="mission-meta">' + esc(tx(x.when)) + '</span></span>' +
           '<span class="mission-state' + (n === all ? ' done' : '') + '">' + (n === all ? esc(t('g.done')) : n + '/' + all) + '</span></button></li>';
       }).join('') + '</ul>' +
       '<div class="fail-tip next-world" style="margin-top:1rem">' + t('g.notSure') + '</div>' +
@@ -27,20 +28,20 @@ CQ.guide = (() => {
     const x = find(id);
     if (!x) { list(); return; }
     CQ.desk.maximize('ops', true);
-    const el = CQ.ui.show('<div dir="ltr" lang="en"><span class="label">' + esc(t('g.title')) + ' · ' + esc(x.time) + ' · ' + esc(x.install) + '</span><h1>' + esc(x.title) + '</h1>' +
-      '<p>' + g().render(x.goal) + '</p><p class="muted small">' + g().render(x.note) + '</p>' +
+    const el = CQ.ui.show('<div><span class="label">' + esc(t('g.title')) + ' · ' + esc(tx(x.time)) + ' · ' + esc(tx(x.install)) + '</span><h1>' + esc(tx(x.title)) + '</h1>' +
+      '<p>' + g().render(tx(x.goal)) + '</p><p class="muted small">' + g().render(tx(x.note)) + '</p>' +
       '<div class="xpbar guide-bar" role="progressbar" aria-label="' + esc(t('g.stepsAria')) + '" aria-valuemin="0" aria-valuemax="' + x.steps.length + '"><span></span></div>' +
       '<p class="mono small guide-count" aria-live="polite"></p><ol class="guide-steps">' + x.steps.map((s, i) => '<li class="panel guide-step">' +
-        '<div class="guide-head"><h2>' + (i + 1) + '. ' + esc(s.title) + '</h2>' + (s.where ? '<span class="label">' + esc(s.where) + '</span>' : '') + '</div>' +
-        '<p>' + g().render(s.text) + '</p>' +
-        (s.cmd || []).map(c => '<div class="guide-cmd"><code>' + esc(c) + '</code><button type="button" class="btn" data-copy="' + esc(c) + '">' + esc(t('g.copy')) + '</button></div>').join('') +
-        (s.links ? '<p>' + s.links.map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.name) + ' ↗</a>').join(' &nbsp; ') + '</p>' : '') +
-        (s.expect ? '<p class="guide-expect"><b>' + esc(t('g.expect')) + '</b> ' + g().render(s.expect) + '</p>' : '') +
-        (s.fail ? '<details><summary>' + esc(t('g.fail')) + '</summary><p>' + g().render(s.fail) + '</p></details>' : '') +
+        '<div class="guide-head"><h2>' + (i + 1) + '. ' + esc(tx(s.title)) + '</h2>' + (s.where ? '<span class="label">' + esc(tx(s.where)) + '</span>' : '') + '</div>' +
+        '<p>' + g().render(tx(s.text)) + '</p>' +
+        (s.cmd || []).map(c => '<div class="guide-cmd" dir="ltr"><code>' + esc(c) + '</code><button type="button" class="btn" data-copy="' + esc(c) + '">' + esc(t('g.copy')) + '</button></div>').join('') +
+        (s.links ? '<p>' + s.links.map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(tx(l.name)) + ' ↗</a>').join(' &nbsp; ') + '</p>' : '') +
+        (s.expect ? '<p class="guide-expect"><b>' + esc(t('g.expect')) + '</b> ' + g().render(tx(s.expect)) + '</p>' : '') +
+        (s.fail ? '<details><summary>' + esc(t('g.fail')) + '</summary><p>' + g().render(tx(s.fail)) + '</p></details>' : '') +
         '<label class="toggle"><input type="checkbox" data-tick="' + esc(s.id) + '"' + (ticks().includes(s.id) ? ' checked' : '') + '> ' + esc(s.expect ? t('g.done') : t('g.understood')) + '</label></li>').join('') + '</ol>' +
-      (x.undo ? '<details class="panel"><summary>' + esc(t('g.remove')) + '</summary><p>' + g().render(x.undo) + '</p></details>' : '') +
+      (x.undo ? '<details class="panel"><summary>' + esc(t('g.remove')) + '</summary><p>' + g().render(tx(x.undo)) + '</p></details>' : '') +
       '</div><p class="muted small">' + esc(t('g.change')) + '</p>' +
-      '<div class="row"><button type="button" class="btn" id="guide-all">' + esc(t('g.all')) + '</button><button type="button" class="btn" data-go="hub">' + esc(t('m.backMap')) + '</button></div>', t('g.title') + ' · ' + x.title);
+      '<div class="row"><button type="button" class="btn" id="guide-all">' + esc(t('g.all')) + '</button><button type="button" class="btn" data-go="hub">' + esc(t('m.backMap')) + '</button></div>', t('g.title') + ' · ' + tx(x.title));
 
     const count = () => {
       const n = doneOf(x);
@@ -78,8 +79,8 @@ CQ.guide = (() => {
   }
 
   /* The "Do it for real" box on a mission's result page. */
-  const box = real => '<div class="newterms"><span class="label">' + esc(t('g.forReal')) + '</span><p dir="ltr" lang="en">' + g().render(real.text) + '</p>' +
-    '<button type="button" class="btn" data-guide="' + esc(real.guide) + '">' + esc(t('g.noLinux', { t: find(real.guide).title })) + '</button></div>';
+  const box = real => '<div class="newterms"><span class="label">' + esc(t('g.forReal')) + '</span><p dir="auto">' + g().render(real.text) + '</p>' +
+    '<button type="button" class="btn" data-guide="' + esc(real.guide) + '">' + esc(t('g.noLinux', { t: tx(find(real.guide).title) })) + '</button></div>';
 
   /* Any button with data-guide opens that guide. */
   document.addEventListener('click', e => {

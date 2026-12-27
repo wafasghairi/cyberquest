@@ -1,6 +1,6 @@
 /* CyberQuest: interface languages (English, French, Arabic, Tunisian).
-   Texts live in data/lang/*.js. The menus, buttons and messages are translated;
-   the mission stories, labs and terminal stay in English for now.
+   Texts live in data/lang/*.js. Menus, buttons, messages and missions are translated;
+   commands, code, terminal output and simulated data stay in English.
    t('key', { name: 'x' }) returns the text for the current language, or the English one if missing. */
 CQ.i18n = (() => {
   const KEY = 'cyberquest.lang';

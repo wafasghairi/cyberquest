@@ -33,7 +33,7 @@ CQ.mission = (() => {
     CQ.map.select(m.world);
     CQ.desk.maximize('ops', true);
     load();
-    CQ.feed.game('Agent ' + (CQ.state.get().codename || 'recruit') + ' connected to training target for "' + CQ.missions[id].title + '".');
+    CQ.feed.game(t('feed.connected', { who: CQ.state.get().codename || t('s.unknown'), m: CQ.missionI18n.title(CQ.missions[id]) }));
     const mine = run;
     CQ.fx.connect(run.m).then(() => { if (run === mine) briefing(); });
     return true;
@@ -235,8 +235,8 @@ CQ.mission = (() => {
     el.querySelector('#replay').addEventListener('click', () => start(m.id));
     if (nextM) el.querySelector('#next-m').addEventListener('click', () => start(nextM.id));
 
-    CQ.feed.game((failed ? 'Training target still at risk: ' : 'System secured: ') + CQ.missions[m.id].title + ' (' + score + '%).');
-    res.newBadges.forEach(b => { CQ.ui.toast(t('m.badgeToast', { b: b.name })); CQ.feed.game('Badge earned: ' + b.name + '.'); });
+    CQ.feed.game(t(failed ? 'feed.atRisk' : 'feed.secured', { m: CQ.missionI18n.title(CQ.missions[m.id]), n: score }));
+    res.newBadges.forEach(b => { const name = CQ.missionI18n.tx(b.name); CQ.ui.toast(t('m.badgeToast', { b: name })); CQ.feed.game(t('m.badgeToast', { b: name })); });
     if (res.rankUp) CQ.ui.toast(t('m.promoToast', { r: rankName(res.rankUp) }));
   }
 

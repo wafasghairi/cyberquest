@@ -34,8 +34,8 @@ CQ.hub = (() => {
 
   function practice(w) {
     return '<div class="newterms"><span class="label">' + esc(t('hub.practiceTitle')) + '</span>' +
-      '<p class="small">' + esc(t('hub.practiceNote')) + '</p><ul dir="ltr">' +
-      w.practice.map(p => '<li><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.name) + '</a>: ' + esc(p.what) + '</li>').join('') +
+      '<p class="small">' + esc(t('hub.practiceNote')) + '</p><ul>' +
+      w.practice.map(p => '<li><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.name) + '</a>: ' + esc(CQ.missionI18n.tx(p.what)) + '</li>').join('') +
       '</ul></div>';
   }
 

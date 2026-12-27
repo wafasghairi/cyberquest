@@ -10,12 +10,13 @@
 CQ.games.siem = {
   ownHints: true,
   mount(root, step, api) {
+    const u = (k, v) => CQ.missionI18n.ui(k, v);
     const esc = CQ.glossary.esc, g = CQ.glossary, list = step.questions;
     const scores = api.saved && api.saved.at < list.length ? api.saved.scores.slice() : [];
     let at = scores.length, tries = 0;
 
     root.innerHTML = '<div class="lab"><div class="lab-side"><div class="lab-goal"></div><ol class="lab-list"></ol></div>' +
-      '<div class="lab-term"><div class="log-bar"><span class="mono">events: ' + step.events.length + ' · fields: ' + step.fields.join(', ') + '</span><span class="sim-tag">SIMULATED SIEM</span></div>' +
+      '<div class="lab-term" dir="ltr"><div class="log-bar"><span class="mono">events: ' + step.events.length + ' · fields: ' + step.fields.join(', ') + '</span><span class="sim-tag">SIMULATED SIEM</span></div>' +
       '<form class="siem-in"><span class="term-prompt">search&gt;</span><input id="siem-q" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. action=login_fail | stats count by src | sort -count"></form>' +
       '<div class="lab-out code-out" tabindex="0" aria-live="polite"></div></div></div>';
     const $ = s => root.querySelector(s), out = $('.lab-out'), input = $('#siem-q'), goal = $('.lab-goal');
@@ -48,7 +49,7 @@ CQ.games.siem = {
 
     function show(res) {
       const cols = res.cols.filter(c => res.data.some(e => c in e));
-      out.innerHTML = '<p class="muted small">' + res.data.length + ' result row(s)</p>' + (res.data.length ? '<div class="code-table"><table><thead><tr>' + cols.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' +
+      out.innerHTML = '<p class="muted small">' + esc(u('siem.results', { n: res.data.length })) + '</p>' + (res.data.length ? '<div class="code-table"><table><thead><tr>' + cols.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' +
         res.data.slice(0, 60).map(e => '<tr>' + cols.map(c => '<td>' + esc(c in e ? String(e[c]) : '') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' : '');
     }
     $('.siem-in').addEventListener('submit', e => {
@@ -60,18 +61,18 @@ CQ.games.siem = {
     const say = (c, h) => goal.querySelector('.feedback').insertAdjacentHTML('beforeend', '<li class="' + c + '">' + h + '</li>');
     function check() {
       const t = list[at], q = input.value.trim();
-      if (t.needParts && !t.needParts.every(p => q.replace(/\s+/g, ' ').includes(p))) return miss('Your query is missing a part. Hint: it should contain "' + esc(t.needParts.find(p => !q.replace(/\s+/g, ' ').includes(p))) + '".');
+      if (t.needParts && !t.needParts.every(p => q.replace(/\s+/g, ' ').includes(p))) return miss(esc(u('siem.missing', { x: t.needParts.find(p => !q.replace(/\s+/g, ' ').includes(p)) })));
       let res; try { res = run(q); } catch (x) { return miss(esc(x.message)); }
-      if (t.count !== undefined) { if (res.data.length === t.count) return solved(); return miss('Your query returns ' + res.data.length + ' rows, I am looking for ' + t.count + '.'); }
+      if (t.count !== undefined) { if (res.data.length === t.count) return solved(); return miss(esc(u('siem.count', { n: res.data.length, want: t.count }))); }
       const flat = res.data.flatMap(e => Object.values(e).map(String));
       if (t.answer && flat.includes(String(t.answer)) && res.data.length <= (t.within || 1)) return solved();
-      if (t.answer && flat.includes(String(t.answer))) return miss('The answer is in your result, but narrow it down to ' + (t.within || 1) + ' row(s).');
-      return miss('Not there yet. Build the query step by step and read the table.');
+      if (t.answer && flat.includes(String(t.answer))) return miss(esc(u('siem.narrow', { n: t.within || 1 })));
+      return miss(esc(u('siem.notYet')));
     }
     function miss(m) {
       tries++; api.sound('bad'); api.fail(); say('bad', m);
       if (tries < 3 || goal.querySelector('.reveal')) return;
-      goal.querySelector('.lab-next').innerHTML = '<button type="button" class="btn ghost reveal">Show the query (no points)</button>';
+      goal.querySelector('.lab-next').innerHTML = '<button type="button" class="btn ghost reveal">' + esc(u('siem.show')) + '</button>';
       goal.querySelector('.reveal').addEventListener('click', () => { input.value = list[at].solution || (list[at].hints[1].match(/`([^`]+)`/) || [])[1] || ''; try { show(run(input.value)); } catch (e) {} solved(true); });
     }
     function solved(shown) {
@@ -79,21 +80,21 @@ CQ.games.siem = {
       scores.push(shown ? 0 : tries === 0 ? 1 : tries === 1 ? 0.5 : 0.25);
       if (scores.length < list.length) api.save(scores);
       api.sound(t.award ? 'win' : 'ok');
-      say('ok', '<strong>' + (shown ? 'Query shown.' : t.award ? 'Flag found.' : 'Correct.') + '</strong> ' + (t.award && !shown ? '<code class="cmd-code">' + esc(t.award) + '</code> ' : '') + g.render(t.why) + g.newTermsBox(t.why));
+      say('ok', '<strong>' + esc(u(shown ? 'siem.shown' : t.award ? 'lab.flag' : 'lab.correct')) + '</strong> ' + (t.award && !shown ? '<code class="cmd-code">' + esc(t.award) + '</code> ' : '') + g.render(t.why) + g.newTermsBox(t.why));
       at++; drawList();
       const slot = goal.querySelector('.lab-next');
-      if (at < list.length) { slot.innerHTML = '<button type="button" class="btn primary">Next question</button>'; const b = slot.querySelector('button'); b.onclick = () => { draw(); goal.scrollIntoView({ block: 'nearest' }); }; b.focus({ preventScroll: true }); }
+      if (at < list.length) { slot.innerHTML = '<button type="button" class="btn primary">' + esc(u('game.nextQuestion')) + '</button>'; const b = slot.querySelector('button'); b.onclick = () => { draw(); goal.scrollIntoView({ block: 'nearest' }); }; b.focus({ preventScroll: true }); }
       else { slot.innerHTML = ''; api.done(scores.reduce((a, b) => a + b, 0) / list.length); }
     }
-    const drawList = () => { $('.lab-list').innerHTML = list.map((t, i) => '<li class="' + (i < at ? 'done' : i === at ? 'now' : '') + '"><span aria-hidden="true">' + (i < at ? '✓' : i === at ? '▶' : '•') + '</span> ' + esc((t.award ? '⚑ ' : '') + (t.title || 'Question ' + (i + 1))) + '</li>').join(''); };
+    const drawList = () => { $('.lab-list').innerHTML = list.map((t, i) => '<li class="' + (i < at ? 'done' : i === at ? 'now' : '') + '"><span aria-hidden="true">' + (i < at ? '✓' : i === at ? '▶' : '•') + '</span> ' + esc((t.award ? '⚑ ' : '') + (t.title || u('siem.q', { i: i + 1 }))) + '</li>').join(''); };
     function draw() {
       const t = list[at];
       tries = 0; api.hints(t.hints || []);
-      goal.innerHTML = '<p class="label">Question ' + (at + 1) + ' of ' + list.length + '</p><h3>' + esc(t.title || 'Search') + '</h3>' + g.block(t.q) +
-        (t.learn ? '<div class="lab-learn"><span class="label">How to</span><p>' + g.render(t.learn) + '</p></div>' + g.newTermsBox(t.learn) : '') +
-        '<div class="row"><button type="button" class="btn primary" data-check>Check this query</button></div><ul class="feedback"></ul><div class="row lab-next"></div>';
+      goal.innerHTML = '<p class="label">' + esc(u('game.question', { i: at + 1, n: list.length })) + '</p><h3>' + esc(t.title || u('siem.search')) + '</h3>' + g.block(t.q) +
+        (t.learn ? '<div class="lab-learn"><span class="label">' + esc(u('lab.how')) + '</span><p>' + g.render(t.learn) + '</p></div>' + g.newTermsBox(t.learn) : '') +
+        '<div class="row"><button type="button" class="btn primary" data-check>' + esc(u('siem.check')) + '</button></div><ul class="feedback"></ul><div class="row lab-next"></div>';
       goal.querySelector('[data-check]').onclick = check;
-      input.value = t.start || ''; out.innerHTML = '<pre class="lab-dim">Type a query and press Enter to see results. Then press Check.</pre>';
+      input.value = t.start || ''; out.innerHTML = '<pre class="lab-dim" dir="auto">' + esc(u('siem.intro')) + '</pre>';
       drawList();
     }
     draw();

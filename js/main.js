@@ -51,5 +51,5 @@
   CQ.hub.show();
   ready = true;
   CQ.term.greet();
-  CQ.feed.game('Agent ' + CQ.state.get().codename + ' signed in to the training network.');
+  CQ.feed.game(CQ.i18n.t('feed.signedIn', { who: CQ.state.get().codename }));
 })();

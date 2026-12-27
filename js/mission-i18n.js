@@ -59,6 +59,9 @@ CQ.missionI18n = (() => {
     return { term: d['term:' + key] || t.term, def: d['def:' + key] || t.def };
   }
 
+  /* A text outside the missions (guide, badge, alert), looked up by its English wording. */
+  const tx = s => { const d = L() && L().dict; return d && d[s] !== undefined ? d[s] : s; };
+
   /* Mini-game buttons and messages: translated only when the mission on screen is, so a
      mission that is still in English does not get a mix of two languages. */
   let active = null; // language of the mission on screen, when it is translated
@@ -69,5 +72,5 @@ CQ.missionI18n = (() => {
     return s === undefined ? key : s.replace(/\{(\w+)\}/g, (all, k) => (vars && vars[k] !== undefined ? vars[k] : all));
   }
 
-  return { texts, mission, title, term, has, use, ui, shown };
+  return { texts, mission, title, term, tx, has, use, ui, shown };
 })();

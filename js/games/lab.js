@@ -11,6 +11,7 @@
 CQ.games.lab = {
   ownHints: true,
   mount(root, step, api) {
+    const u = (k, v) => CQ.missionI18n.ui(k, v);
     const esc = CQ.glossary.esc;
     const g = CQ.glossary;
     const list = step.lab.objectives;
@@ -19,11 +20,11 @@ CQ.games.lab = {
     let at = 0, tries = 0, editing = false, back = 0, draft = '', drawn = 0;
 
     root.innerHTML = '<div class="lab"><div class="lab-side"><div class="lab-goal"></div>' +
-      '<ol class="lab-list" aria-label="Objectives"></ol></div>' +
-      '<div class="lab-term"><div class="log-bar"><span class="lab-host mono"></span> <button type="button" class="lab-reset">Reset machines</button><span class="sim-tag">SIMULATED</span></div>' +
+      '<ol class="lab-list" aria-label="' + esc(u('lab.objectives')) + '"></ol></div>' +
+      '<div class="lab-term" dir="ltr"><div class="log-bar"><span class="lab-host mono"></span> <button type="button" class="lab-reset">' + esc(u('lab.reset')) + '</button><span class="sim-tag">SIMULATED</span></div>' +
       '<div class="lab-out" role="log" aria-live="polite" tabindex="0" aria-label="Terminal output"></div>' +
       '<form class="lab-edit" hidden><p class="label"></p><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="File content"></textarea>' +
-      '<div class="row"><button type="submit" class="btn primary">Save</button><button type="button" class="btn" data-cancel>Cancel</button></div></form>' +
+      '<div class="row"><button type="submit" class="btn primary">' + esc(u('lab.save')) + '</button><button type="button" class="btn" data-cancel>' + esc(u('lab.cancel')) + '</button></div></form>' +
       '<form class="lab-in" autocomplete="off"><label class="lab-prompt" for="lab-cmd"></label>' +
       '<input id="lab-cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"></form>' +
       '<div class="lab-keys" role="group" aria-label="Helper keys">' +
@@ -38,6 +39,7 @@ CQ.games.lab = {
       if (!t) return;
       const p = document.createElement('pre');
       if (cls) p.className = cls;
+      if (cls === 'lab-dim') p.dir = 'auto';
       p.textContent = t;
       out.appendChild(p);
       drawn += 1;
@@ -132,12 +134,12 @@ CQ.games.lab = {
     }
     /* Fresh machines, with the finished objectives done again, so a mistake never costs the whole lab. */
     $('.lab-reset').addEventListener('click', () => {
-      if (!confirm('Put all machines back to how they were? Objectives you finished stay done.')) return;
+      if (!confirm(u('lab.resetAsk'))) return;
       if (editing) $('[data-cancel]').click();
       fresh();
       out.innerHTML = '';
       drawn = 0;
-      print('Machines reset to the start of this objective. You are on ' + sh.at.host.hostname + '.', 'lab-dim');
+      print(u('lab.resetDone', { host: sh.at.host.hostname }), 'lab-dim');
       refresh();
     });
 
@@ -150,12 +152,12 @@ CQ.games.lab = {
       const o = list[at];
       tries = 0;
       api.hints(o.hints || []);
-      goal.innerHTML = '<p class="label">Objective ' + (at + 1) + ' of ' + list.length + '</p><h3>' + esc(o.title) + '</h3>' + g.block(o.text) +
-        (o.learn ? '<div class="lab-learn"><span class="label">How to</span><p>' + g.render(o.learn) + '</p></div>' + g.newTermsBox(o.learn) : '') +
-        (o.check ? '<form class="lab-answer"><button type="submit" class="btn primary">Check my work</button></form>' :
-        '<form class="lab-answer" autocomplete="off"><label class="label" for="lab-ans">' + (o.flag ? 'Flag, like CQ{...}' : 'Your answer') + '</label>' +
+      goal.innerHTML = '<p class="label">' + esc(u('lab.objective', { i: at + 1, n: list.length })) + '</p><h3>' + esc(o.title) + '</h3>' + g.block(o.text) +
+        (o.learn ? '<div class="lab-learn"><span class="label">' + esc(u('lab.how')) + '</span><p>' + g.render(o.learn) + '</p></div>' + g.newTermsBox(o.learn) : '') +
+        (o.check ? '<form class="lab-answer"><button type="submit" class="btn primary">' + esc(u('code.check')) + '</button></form>' :
+        '<form class="lab-answer" autocomplete="off"><label class="label" for="lab-ans">' + esc(u(o.flag ? 'lab.flagLike' : 'lab.answer')) + '</label>' +
         '<div class="row tight"><input id="lab-ans" class="decode-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">' +
-        '<button type="submit" class="btn primary">Submit</button></div></form>') + '<ul class="feedback" aria-live="polite"></ul><div class="row lab-next"></div>';
+        '<button type="submit" class="btn primary">' + esc(u('lab.submit')) + '</button></div></form>') + '<ul class="feedback" aria-live="polite"></ul><div class="row lab-next"></div>';
       drawList();
       const norm = s => String(s).toLowerCase().replace(/\s+/g, '').replace(/^flag\d*:/, '');
       const ans = goal.querySelector('#lab-ans');
@@ -168,7 +170,7 @@ CQ.games.lab = {
         }
         if (!norm(ans.value)) { ans.focus(); return; }
         if (o.answers.map(norm).includes(norm(ans.value))) solved(tries === 0 ? 1 : tries === 1 ? 0.5 : 0.25);
-        else miss(esc('"' + ans.value.trim() + '" is not it. ' + (o.flag ? 'A flag starts with CQ{ and ends with }. Copy it exactly.' : 'Read the output again, or use a hint.')));
+        else miss(esc(u(o.flag ? 'lab.wrongFlag' : 'lab.wrong', { x: ans.value.trim() })));
       });
 
       function miss(html) {
@@ -177,10 +179,10 @@ CQ.games.lab = {
         api.fail();
         say('bad', html);
         if (tries < 3 || goal.querySelector('.reveal')) return;
-        goal.querySelector('.lab-next').innerHTML = '<button type="button" class="btn ghost reveal">Show answer (no points for this objective)</button>';
+        goal.querySelector('.lab-next').innerHTML = '<button type="button" class="btn ghost reveal">' + esc(u('lab.show')) + '</button>';
         goal.querySelector('.reveal').addEventListener('click', () => {
           if (o.check) {
-            say('ok', 'Done for you: ' + o.solve.map(c => '<code class="cmd-code">' + esc(c[1]) + '</code> on ' + esc(sh.net.hosts[c[0]].hostname)).join(', then '));
+            say('ok', esc(u('lab.doneFor')) + ' ' + o.solve.map(c => '<code class="cmd-code" dir="ltr">' + esc(c[1]) + '</code> @ ' + esc(sh.net.hosts[c[0]].hostname)).join(', '));
             o.solve.forEach(c => sh.exec(c[0], c[1]));
           } else ans.value = o.answers[0];
           solved(0);
@@ -193,12 +195,12 @@ CQ.games.lab = {
         if (scores.length < list.length) api.save(scores);
         api.sound(o.flag ? 'win' : 'ok');
         goal.querySelectorAll('.lab-answer input, .lab-answer button').forEach(x => { x.disabled = true; });
-        say('ok', (score ? '<strong>' + (o.flag ? 'Flag captured.' : 'Correct.') + '</strong> ' : '<strong>Answer shown.</strong> ') + (o.award && score ? '<code class="cmd-code">' + esc(o.award) + '</code> ' : '') + g.render(o.why) + g.newTermsBox(o.why));
+        say('ok', '<strong>' + esc(u(score ? o.flag ? 'lab.flag' : 'lab.correct' : 'game.shown')) + '</strong> ' + (o.award && score ? '<code class="cmd-code">' + esc(o.award) + '</code> ' : '') + g.render(o.why) + g.newTermsBox(o.why));
         const slot = goal.querySelector('.lab-next');
         at += 1;
         drawList();
         if (at < list.length) {
-          slot.innerHTML = '<button type="button" class="btn primary">Next objective</button>';
+          slot.innerHTML = '<button type="button" class="btn primary">' + esc(u('lab.next')) + '</button>';
           const b = slot.querySelector('button');
           b.addEventListener('click', () => { drawGoal(); goal.scrollIntoView({ block: 'nearest' }); if (!CQ.desk.isMobile()) input.focus({ preventScroll: true }); });
           b.focus({ preventScroll: true });
@@ -213,10 +215,10 @@ CQ.games.lab = {
       scores.push(...api.saved.scores);
       at = scores.length;
       fresh();
-      print('Welcome back. The work you finished is still in place.', 'lab-dim');
-      print('You are on ' + sh.at.host.hostname + '.', 'lab-dim');
+      print(u('lab.back'), 'lab-dim');
+      print(u('lab.youAreOn', { host: sh.at.host.hostname }), 'lab-dim');
     }
-    else print('Connected to ' + sh.at.host.hostname + ' (simulated). Type help to see your tools.', 'lab-dim');
+    else print(u('lab.connected', { host: sh.at.host.hostname }), 'lab-dim');
     drawGoal();
     refresh();
   }

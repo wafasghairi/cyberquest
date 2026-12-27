@@ -22,7 +22,7 @@ CQ.feed = (() => {
 
   function randomAlert(quiet) {
     if (pos >= order.length) { order.sort(() => Math.random() - 0.5); pos = 0; }
-    const a = CQ.data.alerts[order[pos++]];
+    const found = CQ.data.alerts[order[pos++]], a = { lvl: found.lvl, text: CQ.missionI18n.tx(found.text) };
     push(a.lvl, a.text, quiet);
   }
 
